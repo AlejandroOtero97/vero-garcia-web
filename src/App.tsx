@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { useAuth } from './auth'
+import { ProveedorAyudante } from './asistente/Ayudante'
 import { Entrada } from './Entrada'
 import { Inicio } from './Inicio'
 import { Logo } from './Logo'
@@ -23,6 +24,7 @@ function useVista() {
 }
 
 const ENLACES = [
+  ['preguntas', 'Preguntas'],
   ['sobre-mi', 'Sobre mí'],
   ['cursos', 'Cursos'],
   ['como-se-cursa', 'Cómo se cursa'],
@@ -88,7 +90,7 @@ export function App() {
   }, [vista])
 
   return (
-    <>
+    <ProveedorAyudante>
       {entrada && <Entrada alTerminar={terminar} />}
       <Cabecera enAula={vista !== null} />
       {vista === null ? (
@@ -98,6 +100,6 @@ export function App() {
           <Aula vista={vista} />
         </Suspense>
       )}
-    </>
+    </ProveedorAyudante>
   )
 }

@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { CURSOS, externo, whatsapp, type Curso } from './contenido'
+import { useAyudante } from './asistente/Ayudante'
+import { CURSOS, type Curso } from './contenido'
 import { Foto } from './Foto'
-
-const pedir = (c: Curso) => whatsapp(`Hola Vero, quiero información sobre ${c.nombre}.`)
 
 function Miniaturas({ c, activa, ancho, elegir }: { c: Curso; activa: number; ancho: number; elegir: (i: number) => void }) {
   if (c.fotos.length < 2) return null
@@ -43,6 +42,7 @@ function Pila({ c, activa, ancho }: { c: Curso; activa: number; ancho: number })
 
 function Profesorado({ c, probar }: { c: Curso; probar: () => void }) {
   const [activa, elegir] = useState(0)
+  const { abrir } = useAyudante()
   return (
     <article className="obra">
       <div className="lamina">
@@ -54,9 +54,9 @@ function Profesorado({ c, probar }: { c: Curso; probar: () => void }) {
         <p>{c.detalle}</p>
         <Miniaturas c={c} activa={activa} ancho={760} elegir={elegir} />
         <div className="pie">
-        <a className="trazo" href={pedir(c)} {...externo}>
-          Pedir información<span className="oculto"> sobre {c.nombre}</span>
-        </a>
+        <button className="trazo" type="button" onClick={() => abrir({ vista: 'mensaje', pedido: { curso: c.id } })}>
+            Quiero este curso<span className="oculto">: {c.nombre}</span>
+          </button>
           <button className="enlace" type="button" onClick={probar}>
             Probalo acá<span className="oculto">: {c.nombre}</span>
           </button>
@@ -68,6 +68,7 @@ function Profesorado({ c, probar }: { c: Curso; probar: () => void }) {
 
 function Panel({ c, abierto, abrir, probar }: { c: Curso; abierto: boolean; abrir: () => void; probar: () => void }) {
   const [activa, elegir] = useState(0)
+  const ayudante = useAyudante()
   return (
     <article
       className={abierto ? 'panel abierto' : 'panel'}
@@ -85,9 +86,9 @@ function Panel({ c, abierto, abrir, probar }: { c: Curso; abierto: boolean; abri
         <p className="duracion">{c.duracion}</p>
         <p>{c.detalle}</p>
         <div className="pie">
-          <a className="trazo claro" href={pedir(c)} {...externo}>
-            Pedir información<span className="oculto"> sobre {c.nombre}</span>
-          </a>
+          <button className="trazo claro" type="button" onClick={() => ayudante.abrir({ vista: 'mensaje', pedido: { curso: c.id } })}>
+            Quiero este curso<span className="oculto">: {c.nombre}</span>
+          </button>
           <button className="enlace" type="button" onClick={probar}>
             Probalo acá<span className="oculto">: {c.nombre}</span>
           </button>
@@ -99,6 +100,7 @@ function Panel({ c, abierto, abrir, probar }: { c: Curso; abierto: boolean; abri
 
 export function Cursos({ probar }: { probar: (id: string) => void }) {
   const [abierto, setAbierto] = useState('pinceladas')
+  const { abrir } = useAyudante()
   return (
     <>
       <h2>¿Qué te gustaría aprender?</h2>
@@ -114,10 +116,10 @@ export function Cursos({ probar }: { probar: (id: string) => void }) {
       </div>
       <div className="ayuda">
         <h4>¿No sabés por cuál empezar?</h4>
-        <p>Contame qué te gusta y te ayudo a elegir.</p>
-        <a className="trazo claro" href={whatsapp('Hola Vero, no sé qué curso elegir. ¿Me ayudás?')} {...externo}>
-          Preguntame
-        </a>
+        <p>Son tres preguntas cortas y te recomiendo uno.</p>
+        <button className="trazo claro" type="button" onClick={() => abrir({ vista: 'chat', texto: 'Ayudame a elegir' })}>
+          Ayudame a elegir
+        </button>
       </div>
     </>
   )

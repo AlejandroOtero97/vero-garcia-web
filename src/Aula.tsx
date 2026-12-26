@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { useAuth } from './auth'
 import { ErrorAuth } from './auth/tipos'
-import { whatsapp } from './contenido'
+import { useAyudante } from './asistente/Ayudante'
 import oso from './img/country-oso.webp'
 import trazo from './img/trazo.webp'
 import type { Vista } from './App'
@@ -244,6 +244,7 @@ function NuevaClave() {
 }
 
 function MiAula() {
+  const { abrir } = useAyudante()
   const { auth, usuaria, cargando, setUsuaria } = useAuth()
   useEffect(() => {
     if (!cargando && !usuaria) ir('ingresar')
@@ -273,9 +274,9 @@ function MiAula() {
           <a className="boton fuerte" href="#cursos">
             Ver los cursos
           </a>
-          <a className="boton" href={whatsapp('Hola Vero, ya tengo mi cuenta en la web y quiero sumarme a un curso.')} target="_blank" rel="noopener noreferrer">
+          <button className="boton" type="button" onClick={() => abrir({ vista: 'mensaje' })}>
             Escribirle a Vero
-          </a>
+          </button>
         </div>
       </section>
     </main>

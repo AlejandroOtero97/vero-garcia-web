@@ -1,5 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { externo, INSTAGRAM, NOTA, PREGUNTAS, whatsapp } from './contenido'
+import { useAyudante } from './asistente/Ayudante'
+import { Preguntar } from './asistente/Preguntar'
+import { externo, INSTAGRAM, NOTA } from './contenido'
 import { Cursos } from './Cursos'
 import { Foto } from './Foto'
 import * as manchas from './manchas'
@@ -43,6 +45,7 @@ export function Inicio() {
     setTaller(id)
     document.getElementById('pintar')?.scrollIntoView()
   }
+  const { abrir } = useAyudante()
   return (
     <>
       <main>
@@ -66,14 +69,16 @@ export function Inicio() {
           </p>
           <div className="saludo">
             <p>Te enseño a pintar desde cero, en el taller o desde tu casa.</p>
-            <a className="trazo" href={whatsapp('Hola Vero, quiero información sobre tus clases.')} {...externo}>
+            <button className="trazo" type="button" onClick={() => abrir({ vista: 'mensaje' })}>
               Escribime por WhatsApp
-            </a>
+            </button>
             <a className="enlace" href="#cursos">
               Ver los cursos
             </a>
           </div>
         </section>
+
+        <Preguntar />
 
         <div className="lienzo">
           <section className="sobre" id="sobre-mi">
@@ -137,9 +142,9 @@ export function Inicio() {
                 <li>Boedo, Ciudad de Buenos Aires</li>
                 <li>En grupo, conmigo al lado</li>
               </ul>
-              <a className="enlace" href={whatsapp('Hola Vero, quiero cursar en el taller. ¿Qué días hay?')} {...externo}>
+              <button className="enlace" type="button" onClick={() => abrir({ vista: 'mensaje', pedido: { modalidad: undefined, consultas: ['los días y horarios'] } })}>
                 Consultar días y horarios
-              </a>
+              </button>
             </div>
           </article>
           <article className="casa">
@@ -151,9 +156,9 @@ export function Inicio() {
                 <li>Las clases quedan grabadas</li>
                 <li>Grupo de WhatsApp para consultas</li>
               </ul>
-              <a className="enlace" href={whatsapp('Hola Vero, quiero cursar online. ¿Cómo empiezo?')} {...externo}>
+              <button className="enlace" type="button" onClick={() => abrir({ vista: 'mensaje', pedido: { modalidad: 'online' } })}>
                 Consultar por las clases online
-              </a>
+              </button>
             </div>
           </article>
         </section>
@@ -220,27 +225,14 @@ export function Inicio() {
           <Foto nombre="brasil" alt="Vero con su credencial de expositora en una feria de arte en Brasil" ancho={760} />
         </section>
 
-        <section className="preguntas">
-          <Salpicado manchas={manchas.PREGUNTAS} />
-          <h2>Lo que más me preguntan</h2>
-          <div>
-            {PREGUNTAS.map(({ p, r }, i) => (
-              <details key={p} open={i === 0}>
-                <summary>{p}</summary>
-                <p>{r}</p>
-              </details>
-            ))}
-          </div>
-        </section>
-
         <section className="contacto" id="contacto">
           <Salpicado manchas={manchas.CONTACTO} />
           <h2>¿Pintamos?</h2>
-          <p>Contame qué te gustaría aprender y te paso toda la información.</p>
+          <p>Contestá unas preguntas cortas y el mensaje se arma solo, listo para mandar.</p>
           <div className="acciones">
-            <a className="trazo claro" href={whatsapp('Hola Vero, quiero información sobre tus clases.')} {...externo}>
+            <button className="trazo claro" type="button" onClick={() => abrir({ vista: 'mensaje' })}>
               Escribime por WhatsApp
-            </a>
+            </button>
             <a className="enlace" href={INSTAGRAM} {...externo}>
               Instagram @lacomarcagarcia
             </a>

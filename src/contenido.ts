@@ -129,22 +129,3 @@ export const CURSOS: Curso[] = [
     nuevo: 'Nueva',
   },
 ]
-
-export const PREGUNTAS = [
-  {
-    p: '¿Tengo que saber pintar para anotarme?',
-    r: 'No. Las tecnicaturas arrancan desde cero. El máster en mix media es el único pensado para quienes ya tienen formación.',
-  },
-  {
-    p: '¿Cuándo empiezan los cursos?',
-    r: 'Cuando quieras. Doy clases todo el año, así que podés sumarte en cualquier momento. Arte sustentable es nueva y empieza en 2027.',
-  },
-  {
-    p: '¿Puedo cursar si vivo lejos?',
-    r: 'Sí. Más de la mitad de mis alumnas cursa online, desde distintos puntos de Argentina y desde otros países de habla hispana.',
-  },
-  {
-    p: '¿Qué título recibo?',
-    r: 'Un título avalado por el Conservatorio Grassi, del que mi taller es adherido. No es un título oficial y no habilita para dar clases en escuelas: está pensado para enseñar en talleres y espacios privados.',
-  },
-]

@@ -8,11 +8,22 @@ Se publica sola en https://alejandrootero97.github.io/vero-garcia-web/ con cada 
     npm run dev      # para trabajar
     npm run build    # deja la web lista en dist/
 
-- Textos, cursos, teléfono y preguntas: `src/contenido.ts`
+- Textos, cursos y teléfono: `src/contenido.ts`
 - Página principal: `src/Inicio.tsx`. Login y aula: `src/Aula.tsx`
 - Colores y diseño: `src/estilos.css`
 - Mini talleres, uno por curso: `src/taller/`. Los pasos y textos están en `proyectos.ts` y las imágenes de cada etapa en `etapas/`. Se bajan aparte, cuando la persona se acerca a esa parte
 - Fotos: van en `src/img/` y se nombran en `src/contenido.ts`. `src/img/800/` tiene la versión para celular y `medidas.json` el tamaño de cada una
+
+## Ayudante: preguntas y mensaje de WhatsApp
+
+Contesta sin inteligencia artificial, sin servidor y sin costo: todo corre en el navegador. Está en `src/asistente/`:
+
+- `datos.ts`: **precio, horarios, materiales, formas de pago y otros datos que faltan.** Mientras estén en `null`, el ayudante los pasa como pregunta al mensaje para Vero. Al completarlos, los contesta solo.
+- `respuestas.ts`: qué contesta en cada tema.
+- `claves.ts`: las maneras de preguntar cada cosa.
+- `audios/`: si se agrega, por ejemplo, `audios/precio.mp3` o `.m4a` (el nombre es el del tema), el botón "Escuchar" pasa ese audio en vez de la voz del aparato.
+
+`npm run prueba` revisa unas 380 frases escritas como las escribe la gente (`pruebas/frases.txt`). Si aparece una pregunta que no entiende, se agrega ahí y se suma la clave.
 
 ## Login
 
@@ -28,6 +39,7 @@ Cuando se vendan cursos, el permiso para ver cada video se tiene que controlar e
 
 - **Portada** con la foto de Vero sobre pinceladas pintadas, pantalla de carga y logo propio.
 - **Sobre mí y cursos**, con las fotos de cada curso y contacto por WhatsApp.
+- **Ayudante** que contesta preguntas, recomienda un curso y arma el mensaje exacto para Vero.
 - **Probá una clase:** nueve mini talleres (velas, pinceladas, country, resina, textil, abstracta, decorativa, mix media y arte sustentable). Cada paso se hace con un clic o con una pasada de mouse o de dedo, y al final se puede guardar la imagen.
 - **Ingreso y aula**, pensados para vender videos de clases más adelante.
 - Se adapta a celular y computadora.

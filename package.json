@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prueba": "node pruebas/entender.ts"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.0",
