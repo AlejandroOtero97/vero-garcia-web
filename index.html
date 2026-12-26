@@ -7,8 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Clases y cursos de pintura con Vero García: pintura decorativa, country, pinceladas, mix media y más. Clases online, desde cualquier lugar y a tu ritmo." />
     <meta name="theme-color" content="#16181d" />
-    <link rel="preload" as="image" type="image/webp" href="/src/img/800/vero-portada.webp" media="(max-width: 860px)" />
-    <link rel="preload" as="image" type="image/webp" href="/src/img/vero-portada.webp" media="(min-width: 861px)" />
+    <!-- Mismos tamaños que en Foto.tsx, para no bajar dos versiones de la misma foto. -->
+    <link rel="preload" as="image" type="image/webp" href="/src/img/vero-portada.webp" imagesrcset="/src/img/800/vero-portada.webp 800w, /src/img/vero-portada.webp 1220w" imagesizes="(max-width: 860px) 62vw, 800px" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/fuentes/archivo.woff2" crossorigin />
     <link rel="icon" href="./favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Vero García, profesora de arte" />
@@ -16,6 +17,23 @@
     <meta property="og:image" content="https://alejandrootero97.github.io/vero-garcia-web/og.jpg" />
   </head>
   <body>
+    <!-- Pantalla de carga: va acá para que aparezca antes de que baje el resto. La despide src/entrada.ts -->
+    <div class="entrada" id="entrada">
+      <div class="telon"></div>
+      <div class="centro" role="status">
+        <span class="logo" role="img" aria-label="Vero García, profesora de arte">
+          <span class="sello" aria-hidden="true"><img src="/src/img/aro.webp" alt="" /><b>VG</b></span>
+          <span>Vero García<small>Profesora de arte</small></span>
+        </span>
+        <p>Preparando los colores</p>
+        <span class="carga" aria-hidden="true"></span>
+      </div>
+    </div>
+    <script>
+      // Al aula se entra directo, sin pantalla de carga.
+      if (/^#(ingresar|crear-cuenta|olvide-clave|nueva-clave|mi-aula)$/.test(location.hash)) document.getElementById('entrada').remove()
+      else document.documentElement.classList.add('entrando')
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

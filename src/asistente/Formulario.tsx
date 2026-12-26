@@ -71,7 +71,7 @@ export function Formulario({ pedido, cambiar, elegir }: Props) {
             <div className="fotos">
               {CURSOS.map((c) => (
                 <button key={c.id} type="button" aria-pressed={pedido.curso === c.id} onClick={() => elegido({ curso: c.id })}>
-                  <Foto nombre={c.fotos[0].nombre} alt="" ancho={180} style={{ objectPosition: c.fotos[0].centro }} />
+                  <Foto nombre={c.fotos[0].nombre} alt="" ancho={200} celu="45vw" style={{ objectPosition: c.fotos[0].centro }} />
                   {c.nombre}
                 </button>
               ))}

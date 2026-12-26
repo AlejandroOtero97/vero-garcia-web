@@ -1,168 +1,84 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { Chat } from './Chat'
-import { CHARLA_NUEVA, contestar, type Charla } from './charla'
-import { Formulario } from './Formulario'
+import { createContext, lazy, Suspense, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { externo, whatsapp } from '../contenido'
+import { Resguardo } from '../Resguardo'
 import type { Pedido } from './pedido'
-import { callar } from './voz'
-import './ayudante.css'
 
-type Vista = 'chat' | 'mensaje'
-type Abrir = { vista: Vista; /** Pregunta que se manda al abrir el chat. */ texto?: string; /** Lo que ya se sabe del mensaje. */ pedido?: Partial<Pedido> }
+export type Orden = { vista: 'chat' | 'mensaje'; /** Pregunta que se manda al abrir el chat. */ texto?: string; /** Lo que ya se sabe del mensaje. */ pedido?: Partial<Pedido> }
 
-const Contexto = createContext<{ abrir: (a: Abrir) => void }>({ abrir: () => {} })
+const Contexto = createContext<{ abrir: (o: Orden) => void }>({ abrir: () => {} })
 export const useAyudante = () => useContext(Contexto)
 
-const LUGAR = 'vero-ayudante-3'
-/** La charla sobrevive a ir a WhatsApp y volver, aunque el celular recargue la página. */
-function recordar(): Charla {
-  try {
-    const g = JSON.parse(sessionStorage.getItem(LUGAR) ?? 'null')
-    if (Array.isArray(g?.mensajes) && g.mensajes.length && Array.isArray(g.pedido?.consultas)) return g
-  } catch {
-    /* sin memoria se empieza de nuevo */
-  }
-  return CHARLA_NUEVA
-}
+// El chat se baja aparte, apenas la página queda tranquila: al tocar un botón ya está.
+const bajar = () => import('./Ventana')
+const Ventana = lazy(bajar)
 
 export function ProveedorAyudante({ children }: { children: ReactNode }) {
-  const [charla, setCharla] = useState(recordar)
-  const [vista, setVista] = useState<Vista>('chat')
+  const [orden, setOrden] = useState<(Orden & { vez: number }) | null>(null)
   const [abierto, setAbierto] = useState(false)
-  const [vez, setVez] = useState(0)
-  const dialogo = useRef<HTMLDialogElement>(null)
-  const despues = useRef<(() => void) | undefined>(undefined)
 
   useEffect(() => {
-    try {
-      sessionStorage.setItem(LUGAR, JSON.stringify(charla))
-    } catch {
-      /* navegación privada */
-    }
-  }, [charla])
-
-  const preguntar = useCallback((texto: string) => setCharla((c) => contestar(c, texto)), [])
-  const cambiar = useCallback((p: Partial<Pedido>) => setCharla((c) => ({ ...c, pedido: { ...c.pedido, ...p } })), [])
-
-  const abrir = useCallback(
-    ({ vista, texto, pedido }: Abrir) => {
-      if (pedido) cambiar(pedido)
-      if (texto) preguntar(texto)
-      setVista(vista)
-      setVez((v) => v + 1)
-      setAbierto(true)
-    },
-    [cambiar, preguntar],
-  )
-
-  // El botón "atrás" del celular cierra la ventana en vez de salir de la página.
-  useEffect(() => {
-    if (!abierto) return
-    const d = dialogo.current!
-    if (!d.open) d.showModal()
-    history.pushState({ ayudante: true }, '')
-    const atras = () => setAbierto(false)
-    addEventListener('popstate', atras)
-    // Con el teclado abierto, la ventana ocupa solo lo que queda a la vista.
-    const vv = window.visualViewport
-    const medir = () => {
-      d.style.setProperty('--visto', `${vv!.height}px`)
-      d.style.setProperty('--corrido', `${vv!.offsetTop}px`)
-    }
-    if (vv) {
-      medir()
-      vv.addEventListener('resize', medir)
-      vv.addEventListener('scroll', medir)
-    }
-    return () => {
-      removeEventListener('popstate', atras)
-      vv?.removeEventListener('resize', medir)
-      vv?.removeEventListener('scroll', medir)
-      callar()
-      if (d.open) d.close()
-      const seguir = despues.current
-      despues.current = undefined
-      if (seguir) setTimeout(seguir, 60)
-    }
-  }, [abierto])
-
-  const cerrar = useCallback((luego?: () => void) => {
-    despues.current = luego
-    if (history.state?.ayudante) history.back()
-    else setAbierto(false)
+    const t = setTimeout(() => void bajar().catch(() => {}), 2500)
+    return () => clearTimeout(t)
   }, [])
 
+  const abrir = useCallback((o: Orden) => {
+    setOrden((antes) => ({ ...o, vez: (antes?.vez ?? 0) + 1 }))
+    setAbierto(true)
+  }, [])
   const valor = useMemo(() => ({ abrir }), [abrir])
+
   return (
     <Contexto value={valor}>
       {children}
       {!abierto && <Flotante abrir={() => abrir({ vista: 'chat' })} />}
-      <dialog
-        className="ayudante"
-        ref={dialogo}
-        aria-label="Ayuda y mensaje para Vero"
-        onCancel={(e) => {
-          e.preventDefault()
-          cerrar()
-        }}
-        onClick={(e) => e.target === dialogo.current && cerrar()}
-      >
-        {abierto && (
-          <div className="ventana">
-            <header>
-              <div role="tablist" aria-label="Qué querés hacer">
-                {(['chat', 'mensaje'] as const).map((v) => (
-                  <button key={v} type="button" role="tab" aria-selected={vista === v} onClick={() => vista !== v && (setVista(v), setVez((n) => n + 1))}>
-                    {v === 'chat' ? 'Preguntar' : 'Escribirle a Vero'}
-                  </button>
-                ))}
-              </div>
-              <button className="cerrar" type="button" onClick={() => cerrar()}>
-                Cerrar
-              </button>
-            </header>
-            {vista === 'chat' ? (
-              <Chat
-                charla={charla}
-                preguntar={preguntar}
-                empezar={() => setCharla(CHARLA_NUEVA)}
-                cerrar={cerrar}
-                alMensaje={(duda) => {
-                  if (duda) cambiar({ duda })
-                  setVista('mensaje')
-                  setVez((n) => n + 1)
-                }}
-              />
-            ) : (
-              <Formulario key={vez} pedido={charla.pedido} cambiar={cambiar} elegir={() => abrirGuia()} />
-            )}
-          </div>
-        )}
-      </dialog>
+      {orden && (
+        <Resguardo
+          aviso={
+            <a className="flotante" href={whatsapp('Hola Vero, tengo una consulta sobre los cursos.')} {...externo}>
+              El chat no abrió. Escribile a Vero
+            </a>
+          }
+        >
+          <Suspense>
+            <Ventana orden={orden} abierto={abierto} alCerrar={() => setAbierto(false)} />
+          </Suspense>
+        </Resguardo>
+      )}
     </Contexto>
   )
-
-  function abrirGuia() {
-    preguntar('Ayudame a elegir')
-    setVista('chat')
-  }
 }
 
 /** Siempre a mano, salvo donde ya está la sección de preguntas y lo taparía. */
 function Flotante({ abrir }: { abrir: () => void }) {
   const [tapa, setTapa] = useState(false)
   useEffect(() => {
-    const ver = () => {
-      const r = document.getElementById('preguntas')?.getBoundingClientRect()
-      // En el celular, arriba de todo taparía el texto de la portada.
-      const portada = innerWidth <= 860 && scrollY < 120 && Boolean(r)
-      setTapa(portada || Boolean(r && r.top < innerHeight - 160 && r.bottom > innerHeight * 0.5))
+    const mirar = () => {
+      const seccion = document.getElementById('preguntas')
+      const portada = document.querySelector('.portada .oficio')
+      const vistos = new Set<Element>()
+      const ojo = new IntersectionObserver(
+        (es) => {
+          es.forEach((e) => (e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target)))
+          // En el celular, sobre la portada taparía el texto.
+          setTapa(Boolean((seccion && vistos.has(seccion)) || (portada && vistos.has(portada) && innerWidth <= 860)))
+        },
+        { rootMargin: '-40% 0px -90px 0px' },
+      )
+      if (seccion) ojo.observe(seccion)
+      if (portada) ojo.observe(portada)
+      if (!seccion) setTapa(false)
+      return ojo
     }
-    ver()
-    addEventListener('scroll', ver, { passive: true })
-    addEventListener('resize', ver)
+    let ojo = mirar()
+    // Entre el aula y la portada cambian las secciones.
+    const otraVista = () => {
+      ojo.disconnect()
+      requestAnimationFrame(() => requestAnimationFrame(() => (ojo = mirar())))
+    }
+    addEventListener('hashchange', otraVista)
     return () => {
-      removeEventListener('scroll', ver)
-      removeEventListener('resize', ver)
+      ojo.disconnect()
+      removeEventListener('hashchange', otraVista)
     }
   }, [])
   if (tapa) return null

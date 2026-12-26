@@ -64,6 +64,11 @@ export default function Taller({ cual, elegir }: { cual: string; elegir: (id: st
     let viva = true
     let pedido = 0
     let visible = true
+    let ciclo: (ahora: number) => void = () => {}
+    const seguir = () => {
+      cancelAnimationFrame(pedido)
+      if (viva && visible) pedido = requestAnimationFrame(ciclo)
+    }
     ultimo.current = null
     terminando.current = false
     setEtapa('cargando')
@@ -87,24 +92,30 @@ export default function Taller({ cual, elegir }: { cual: string; elegir: (id: st
         }
       }
       setEtapa('lista')
-      const ciclo = (ahora: number) => {
-        if (visible) {
-          m.dibujar(ahora)
-          if (m instanceof Escena && m.guia) {
-            const h = proyecto.pasos[m.paso].herramienta ?? 'pincel'
-            llevar(m.guia, h === 'jarra' ? -16 : GIRO[h])
-            ultimo.current = m.guia
-          } else if (!ultimo.current) {
-            const paseo = m instanceof Escena ? m.espera(ahora) : { x: 400 + Math.sin(ahora / 520) * 240, y: 470 + Math.cos(ahora / 260) * 18 }
-            const h = proyecto.pasos[m instanceof Escena ? m.paso : 0]?.herramienta
-            if (h && !terminando.current) llevar(paseo, GIRO[h])
-          }
+      let salteado = false
+      ciclo = (ahora) => {
+        // En reposo la pieza se mece despacio: con la mitad de los cuadros se ve igual y gasta la mitad de batería.
+        salteado = !salteado && !ultimo.current && m instanceof Escena && !m.ocupada
+        if (salteado) return seguir()
+        m.dibujar(ahora)
+        if (m instanceof Escena && m.guia) {
+          const h = proyecto.pasos[m.paso].herramienta ?? 'pincel'
+          llevar(m.guia, h === 'jarra' ? -16 : GIRO[h])
+          ultimo.current = m.guia
+        } else if (!ultimo.current) {
+          const paseo = m instanceof Escena ? m.espera(ahora) : { x: 400 + Math.sin(ahora / 520) * 240, y: 470 + Math.cos(ahora / 260) * 18 }
+          const h = proyecto.pasos[m instanceof Escena ? m.paso : 0]?.herramienta
+          if (h && !terminando.current) llevar(paseo, GIRO[h])
         }
-        pedido = requestAnimationFrame(ciclo)
+        seguir()
       }
-      pedido = requestAnimationFrame(ciclo)
+      seguir()
     }
-    const ojo = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
+    const ojo = new IntersectionObserver(([e]) => {
+      // Fuera de la vista no se dibuja nada.
+      visible = e.isIntersecting
+      seguir()
+    })
     ojo.observe(caja)
     const mesa: Promise<Motor | Escena> = proyecto.oleo ? Motor.crear(c, flores, floresLapiz) : Escena.crear(c, proyecto)
     mesa.then(poner).catch(() => viva && setEtapa('falla'))

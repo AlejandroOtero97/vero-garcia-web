@@ -53,6 +53,9 @@ function huella(r: number, aspera: boolean) {
   return c
 }
 
+/** Lugar para la sombra alrededor de una pieza. */
+const BORDE = 190
+
 export class Escena {
   paso = 0
   avance = 0
@@ -65,6 +68,7 @@ export class Escena {
   private mx = this.mascara.getContext('2d')!
   private etapas: HTMLImageElement[] = []
   private piezas = new Map<number, Pieza>()
+  private sombreadas = new Map<Pieza, HTMLCanvasElement>()
   private puntero: Punto | null = null
   private mano: Punto = { x: 400, y: 300 }
   private falta = new Uint8Array(COLS * FILAS)
@@ -286,6 +290,25 @@ export class Escena {
     this.x.shadowBlur = entre(10, 46, alto)
     this.x.shadowOffsetX = entre(3, 20, alto)
     this.x.shadowOffsetY = entre(5, 60, alto)
+  }
+
+  /** La pieza con su sombra ya dibujada: difuminarla en cada cuadro es lo que más le cuesta al celular. */
+  private conSombra(p: Pieza, escala: number) {
+    let c = this.sombreadas.get(p)
+    if (!c) {
+      c = document.createElement('canvas')
+      c.width = p.w + BORDE * 2
+      c.height = p.h + BORDE * 2
+      const x = c.getContext('2d')!
+      // Después se dibuja achicada, y la sombra tiene que quedar del mismo tamaño que las demás.
+      x.shadowColor = 'rgba(22,24,29,.24)'
+      x.shadowBlur = 46 / escala
+      x.shadowOffsetX = 20 / escala
+      x.shadowOffsetY = 60 / escala
+      x.drawImage(p.img, BORDE, BORDE)
+      this.sombreadas.set(p, c)
+    }
+    return c
   }
 
   /** Dónde se dibuja la pieza mientras se la tiene en la mano. */
@@ -557,8 +580,7 @@ export class Escena {
       x.translate(m.x, m.y + v)
       x.scale(m.e, m.e)
       x.rotate(this.quieto ? 0 : Math.sin(ahora / 700) * 0.025)
-      this.sombra(1)
-      x.drawImage(p.img, -p.w / 2, -p.h / 2)
+      x.drawImage(this.conSombra(p, m.e), -p.w / 2 - BORDE, -p.h / 2 - BORDE)
       x.restore()
     } else if (paso?.gesto === 'shablon') {
       const z = this.zona

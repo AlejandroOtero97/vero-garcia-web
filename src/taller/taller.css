@@ -29,7 +29,7 @@
 .marco-final { position: absolute; left: -13.24%; top: -10.1%; width: 126.3%; height: 120.5%; max-width: none; opacity: 0; scale: 1.25; pointer-events: none; }
 .terminada .marco-final { opacity: 1; scale: 1; filter: drop-shadow(0 18px 16px rgb(22 24 29 / .3)); transition: opacity .35s, scale .7s cubic-bezier(.3, 1.5, .5, 1); }
 .firma { position: absolute; right: 4.5%; bottom: 3%; z-index: 1; font: clamp(26px, 3vw, 38px)/1.1 'Mr Dafoe', cursive; color: #fbf8f1; text-shadow: 0 1px 5px rgb(22 24 29 / .6); }
-.util { position: absolute; left: 0; top: 0; z-index: 2; width: 0; height: 0; pointer-events: none; transform: translate(78%, 60%) rotate(28deg); transition: opacity .3s; --mojado: #3d2f27; }
+.util { position: absolute; left: 0; top: 0; z-index: 2; width: 0; height: 0; pointer-events: none; will-change: transform; transform: translate(78%, 60%) rotate(28deg); transition: opacity .3s; --mojado: #3d2f27; }
 .util svg { position: absolute; left: 0; top: 0; filter: drop-shadow(9px 12px 7px rgb(22 24 29 / .3)); overflow: visible; }
 .util .punta { fill: var(--mojado); }
 

@@ -1,7 +1,7 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { useAuth } from './auth'
 import { ProveedorAyudante } from './asistente/Ayudante'
-import { Entrada } from './Entrada'
+import { despedirEntrada } from './entrada'
 import { Inicio } from './Inicio'
 import { Logo } from './Logo'
 
@@ -77,10 +77,7 @@ function Cabecera({ enAula }: { enAula: boolean }) {
 
 export function App() {
   const vista = useVista()
-  // La pantalla de carga es para la portada; al aula se entra directo.
-  const [entrada, setEntrada] = useState(vista === null)
-  const terminar = useCallback(() => setEntrada(false), [])
-
+  useEffect(despedirEntrada, [])
 
   // Al pasar del aula a la portada, el ancla recién existe después de dibujar.
   useEffect(() => {
@@ -91,7 +88,6 @@ export function App() {
 
   return (
     <ProveedorAyudante>
-      {entrada && <Entrada alTerminar={terminar} />}
       <Cabecera enAula={vista !== null} />
       {vista === null ? (
         <Inicio />

@@ -5,6 +5,7 @@ import { externo, INSTAGRAM, NOTA } from './contenido'
 import { Cursos } from './Cursos'
 import { Foto } from './Foto'
 import * as manchas from './manchas'
+import { Resguardo } from './Resguardo'
 import { Salpicado } from './Salpicado'
 
 const Taller = lazy(() => import('./taller/Taller'))
@@ -20,7 +21,11 @@ function AlAcercarse({ children }: { children: React.ReactNode }) {
   }, [])
   return (
     <div className="espera" id="pintar" ref={lugar}>
-      {cerca && <Suspense>{children}</Suspense>}
+      {cerca && (
+        <Resguardo>
+          <Suspense>{children}</Suspense>
+        </Resguardo>
+      )}
     </div>
   )
 }

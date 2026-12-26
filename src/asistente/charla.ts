@@ -3,7 +3,8 @@ import { CURSOS } from '../contenido.ts'
 import { DATOS, type Dato } from './datos.ts'
 import { entender, limpiar, parecidos } from './entender.ts'
 import { enumerar, NIVEL, PEDIDO_VACIO, type Pedido } from './pedido.ts'
-import { CHARLA, FRECUENTES, GUSTOS, TEMAS, type Accion } from './respuestas.ts'
+import { FRECUENTES } from './frecuentes.ts'
+import { CHARLA, GUSTOS, TEMAS, type Accion } from './respuestas.ts'
 
 /** Un botón del chat: manda un texto como si lo hubieran escrito, o hace algo. */
 export type Opcion = { texto: string; accion?: Accion | 'preguntar' }

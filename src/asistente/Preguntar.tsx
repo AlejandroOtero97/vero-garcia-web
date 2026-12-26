@@ -2,7 +2,8 @@ import { useRef, useState } from 'react'
 import * as manchas from '../manchas'
 import { Salpicado } from '../Salpicado'
 import { useAyudante } from './Ayudante'
-import { FRECUENTES, TEMAS } from './respuestas'
+import { BOTONES, FRECUENTES } from './frecuentes'
+import './preguntar.css'
 
 /** Lo primero después de la portada: preguntar, o mandar el mensaje ya armado. */
 export function Preguntar() {
@@ -41,8 +42,8 @@ export function Preguntar() {
         </form>
         <div className="opciones" role="group" aria-label="Preguntas frecuentes">
           {FRECUENTES.map((id) => (
-            <button key={id} type="button" onClick={() => abrir({ vista: 'chat', texto: TEMAS[id].boton! })}>
-              {TEMAS[id].boton}
+            <button key={id} type="button" onClick={() => abrir({ vista: 'chat', texto: BOTONES[id] })}>
+              {BOTONES[id]}
             </button>
           ))}
         </div>

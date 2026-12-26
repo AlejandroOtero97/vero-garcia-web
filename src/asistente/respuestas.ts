@@ -4,6 +4,7 @@
  */
 import { CURSOS, type Curso } from '../contenido.ts'
 import { type Clave } from './datos.ts'
+import { BOTONES } from './frecuentes.ts'
 
 export type Contexto = { curso?: Curso }
 export type Accion = 'mensaje' | 'guia' | 'mini' | 'instagram' | 'ingresar'
@@ -23,11 +24,11 @@ export type Tema = {
 const cuantos = `${CURSOS.length} cursos`
 
 export const TEMAS: Record<string, Tema> = {
-  precio: { boton: '¿Cuánto sale?', dato: 'precio', pide: 'el precio', porCurso: true, sigue: ['pagos', 'duracion', 'materiales'] },
+  precio: { boton: BOTONES.precio, dato: 'precio', pide: 'el precio', porCurso: true, sigue: ['pagos', 'duracion', 'materiales'] },
   pagos: { boton: '¿Cómo se paga?', dato: 'pagos', pide: 'las formas de pago', sigue: ['precio', 'inscripcion'] },
   descuentos: { dato: 'descuentos', pide: 'si hay descuentos', sigue: ['precio', 'pagos'] },
   horarios: {
-    boton: '¿Qué días y horarios hay?',
+    boton: BOTONES.horarios,
     sabe: 'No hay días ni horarios fijos: las clases son online y quedan grabadas, así que las hacés cuando vos quieras.',
     sigue: ['online', 'duracion', 'precio'],
   },
@@ -47,7 +48,7 @@ export const TEMAS: Record<string, Tema> = {
     sigue: ['precio', 'horarios', 'titulo'],
   },
   online: {
-    boton: '¿Cómo son las clases?',
+    boton: BOTONES.online,
     sabe: 'Las clases son online: las hacés desde tu casa, cuando vos quieras. Quedan grabadas y hay un grupo de WhatsApp para hacer consultas.',
     sigue: ['precio', 'materiales', 'presencial'],
   },
@@ -71,7 +72,7 @@ export const TEMAS: Record<string, Tema> = {
   },
   paises: { sabe: 'Sí, se puede desde cualquier país: las clases son online y quedan grabadas. Vero tiene alumnas en varios países de habla hispana.', sigue: ['pagos', 'materiales', 'precio'] },
   experiencia: {
-    boton: '¿Tengo que saber pintar?',
+    boton: BOTONES.experiencia,
     sabe: ({ curso }) =>
       curso?.id === 'mixmedia'
         ? 'Para el profesorado de mix media no te piden saber de antes. El máster de 1 año sí es para quienes ya tienen formación.'
@@ -85,7 +86,7 @@ export const TEMAS: Record<string, Tema> = {
   },
   chicos: { dato: 'edadMinima', pide: 'desde qué edad se puede', sigue: ['lista', 'horarios'] },
   hombres: { pide: 'si pueden cursar hombres', sigue: ['lista', 'horarios'] },
-  materiales: { boton: '¿Qué materiales necesito?', dato: 'materiales', pide: 'los materiales', porCurso: true, sigue: ['precio', 'experiencia', 'inscripcion'] },
+  materiales: { boton: BOTONES.materiales, dato: 'materiales', pide: 'los materiales', porCurso: true, sigue: ['precio', 'experiencia', 'inscripcion'] },
   titulo: {
     boton: '¿Dan título?',
     sabe: 'Sí. Recibís un título avalado por el Conservatorio Grassi. No es un título oficial: sirve para enseñar en talleres y espacios privados, pero no para dar clases en escuelas.',
@@ -113,7 +114,7 @@ export const TEMAS: Record<string, Tema> = {
     sigue: ['elegir', 'titulo', 'precio'],
   },
   lista: { boton: '¿Qué cursos hay?', sabe: `Hay ${cuantos}. Tocá uno y te cuento:`, sigue: ['elegir'] },
-  elegir: { boton: 'Ayudame a elegir', accion: 'guia' },
+  elegir: { boton: BOTONES.elegir, accion: 'guia' },
   quien: {
     boton: '¿Quién es Vero?',
     sabe: 'Verónica García enseña arte hace más de 25 años. Creó La Comarca, en Aldo Bonzi, y hace más de 13 años que da formaciones con el Conservatorio Grassi. Pasaron por sus clases más de 40 mil alumnas de 7 países.',
@@ -151,8 +152,6 @@ export const CHARLA: Record<string, string> = {
   risa: '¡Qué bueno! ¿Te ayudo con algo de los cursos?',
 }
 
-/** Lo que se ofrece al empezar y cuando algo no se entendió. */
-export const FRECUENTES = ['precio', 'horarios', 'online', 'materiales', 'experiencia', 'elegir']
 
 /** Gustos para elegir curso, y a cuál lleva cada uno. */
 export const GUSTOS: [string, string][] = [

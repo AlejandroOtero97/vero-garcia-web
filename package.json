@@ -10,7 +10,6 @@
     "prueba": "node pruebas/entender.ts"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^6.0.0",
     "@fontsource/mr-dafoe": "^6.0.0",
     "@supabase/supabase-js": "^2.121.0",
     "react": "^19.3.1",

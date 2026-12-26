@@ -206,7 +206,7 @@ function Globito({ m, ultima, viva, children }: { m: Mensaje; ultima: boolean; v
     <div className={`turno ${m.de}${ultima ? ' ultima' : ''}${viva ? ' viva' : ''}`}>
       {c ? (
         <div className="globito con-foto">
-          <Foto nombre={c.fotos[0].nombre} alt={c.fotos[0].alt} ancho={300} style={{ objectPosition: c.fotos[0].centro }} />
+          <Foto nombre={c.fotos[0].nombre} alt={c.fotos[0].alt} ancho={300} celu="130px" style={{ objectPosition: c.fotos[0].centro }} />
           <div>
             <b>{c.nombre}</b>
             <p>{m.texto}</p>
