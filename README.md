@@ -2,6 +2,8 @@
 
 React + Vite + TypeScript.
 
+Se publica sola en https://alejandrootero97.github.io/vero-garcia-web/ con cada cambio en `main`.
+
     npm install
     npm run dev      # para trabajar
     npm run build    # deja la web lista en dist/
@@ -32,7 +34,7 @@ Cuando se vendan cursos, el permiso para ver cada video se tiene que controlar e
 
 `herramientas/` tiene los scripts con los que se prepararon las imágenes. Quedan como referencia: usan rutas de la máquina donde se hicieron y no hacen falta para compilar la web.
 
-## Pendiente antes de hacerla pública
+## Pendiente de confirmar
 
 - Que Vero confirme que los pasos y los trabajos corresponden a sus cursos.
 - Permiso de las alumnas cuyas caras aparecen en las fotos.
