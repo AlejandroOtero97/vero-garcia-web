@@ -37,7 +37,7 @@ Cuando se vendan cursos, el permiso para ver cada video se tiene que controlar e
 
 ## Qué tiene la web
 
-- **Portada** con la foto de Vero sobre pinceladas pintadas, pantalla de carga y logo propio.
+- **Estilo galería** en verde musgo, con la foto de Vero en un arco y una pincelada que se va pintando a medida que se baja (`src/Trazo.tsx`; cada sección marca por dónde pasa con `data-trazo`).
 - **Sobre mí y cursos**, con las fotos de cada curso y contacto por WhatsApp.
 - **Ayudante** que contesta preguntas, recomienda un curso y arma el mensaje exacto para Vero.
 - **Probá una clase:** nueve mini talleres (velas, pinceladas, country, resina, textil, abstracta, decorativa, mix media y arte sustentable). Cada paso se hace con un clic o con una pasada de mouse o de dedo, y al final se puede guardar la imagen.

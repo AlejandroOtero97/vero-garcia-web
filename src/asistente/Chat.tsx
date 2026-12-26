@@ -125,12 +125,12 @@ export function Chat({ charla, preguntar, empezar, cerrar, alMensaje }: Props) {
             )}
             {m.accion && i > ultima &&
               (m.accion === 'instagram' ? (
-                <a className="trazo" href={INSTAGRAM} {...externo}>
+                <a className="pastilla" href={INSTAGRAM} {...externo}>
                   {ACCIONES.instagram}
                 </a>
               ) : (
                 m.accion !== 'guia' && (
-                  <button className="trazo" type="button" onClick={() => hacer(m.accion!)}>
+                  <button className="pastilla" type="button" onClick={() => hacer(m.accion!)}>
                     {ACCIONES[m.accion]}
                   </button>
                 )

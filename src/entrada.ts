@@ -5,7 +5,7 @@ const SALIDA = 900
 const espera = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms))
 
 async function lista() {
-  const fotos = [...document.querySelectorAll<HTMLImageElement>('.vero, .pintura')]
+  const fotos = [...document.querySelectorAll<HTMLImageElement>('.vero')]
   await Promise.all([document.fonts.ready, ...fotos.map((f) => f.decode().catch(() => {}))])
 }
 

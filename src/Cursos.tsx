@@ -54,7 +54,7 @@ function Profesorado({ c, probar }: { c: Curso; probar: () => void }) {
         <p>{c.detalle}</p>
         <Miniaturas c={c} activa={activa} ancho={760} elegir={elegir} />
         <div className="pie">
-        <button className="trazo" type="button" onClick={() => abrir({ vista: 'mensaje', pedido: { curso: c.id } })}>
+        <button className="pastilla" type="button" onClick={() => abrir({ vista: 'mensaje', pedido: { curso: c.id } })}>
             Quiero este curso<span className="oculto">: {c.nombre}</span>
           </button>
           <button className="enlace" type="button" onClick={probar}>
@@ -86,7 +86,7 @@ function Panel({ c, abierto, abrir, probar }: { c: Curso; abierto: boolean; abri
         <p className="duracion">{c.duracion}</p>
         <p>{c.detalle}</p>
         <div className="pie">
-          <button className="trazo claro" type="button" onClick={() => ayudante.abrir({ vista: 'mensaje', pedido: { curso: c.id } })}>
+          <button className="pastilla claro" type="button" onClick={() => ayudante.abrir({ vista: 'mensaje', pedido: { curso: c.id } })}>
             Quiero este curso<span className="oculto">: {c.nombre}</span>
           </button>
           <button className="enlace" type="button" onClick={probar}>
@@ -103,11 +103,13 @@ export function Cursos({ probar }: { probar: (id: string) => void }) {
   const { abrir } = useAyudante()
   return (
     <>
-      <h2>¿Qué te gustaría aprender?</h2>
+      <h2>¿Qué te gustaría <i>aprender</i>?</h2>
       <h3>Profesorados, para enseñar vos también</h3>
-      {CURSOS.filter((c) => c.nivel === 'profesorado').map((c) => (
-        <Profesorado key={c.id} c={c} probar={() => probar(c.id)} />
-      ))}
+      <div className="profesorados">
+        {CURSOS.filter((c) => c.nivel === 'profesorado').map((c) => (
+          <Profesorado key={c.id} c={c} probar={() => probar(c.id)} />
+        ))}
+      </div>
       <h3>Tecnicaturas, para empezar desde cero</h3>
       <div className="abanico">
         {CURSOS.filter((c) => c.nivel === 'tecnicatura').map((c) => (
@@ -117,7 +119,7 @@ export function Cursos({ probar }: { probar: (id: string) => void }) {
       <div className="ayuda">
         <h4>¿No sabés por cuál empezar?</h4>
         <p>Son dos preguntas cortas y te recomiendo uno.</p>
-        <button className="trazo claro" type="button" onClick={() => abrir({ vista: 'chat', texto: 'Ayudame a elegir' })}>
+        <button className="pastilla claro" type="button" onClick={() => abrir({ vista: 'chat', texto: 'Ayudame a elegir' })}>
           Ayudame a elegir
         </button>
       </div>

@@ -3,13 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <title>Vero García, profesora de arte</title>
-    <meta name="claude:search" content="Sitio web de Vero García, profesora de arte de Aldo Bonzi, Buenos Aires. Cuenta su historia, muestra sus cursos de pintura decorativa, country, pinceladas, mix media, textil, velas y resina, y permite escribirle por WhatsApp. Portada clara salpicada de pintura con su nombre en letras negras enormes detrás de su foto, pinceladas azul jean y pantalla de carga con el logo. Tiene nueve mini talleres interactivos, uno por curso, donde se arma una obra real de Vero en pocos pasos: una vela muffin, una bandeja de resina, un corazón country y más. Incluye un ingreso de prueba para alumnas." />
+    <meta name="claude:search" content="Sitio web de Vero García, profesora de arte de Aldo Bonzi, Buenos Aires. Cuenta su historia, muestra sus cursos de pintura decorativa, country, pinceladas, mix media, textil, velas y resina, y permite escribirle por WhatsApp. Estilo galería de arte en verde musgo, con su nombre en letras serif enormes y su foto en un arco, una pincelada verde musgo que se pinta a medida que se baja. Tiene nueve mini talleres interactivos, uno por curso, donde se arma una obra real de Vero en pocos pasos: una vela muffin, una bandeja de resina, un corazón country y más. Incluye un ingreso de prueba para alumnas." />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Clases y cursos de pintura con Vero García: pintura decorativa, country, pinceladas, mix media y más. Clases online, desde cualquier lugar y a tu ritmo." />
-    <meta name="theme-color" content="#2a1a14" />
+    <meta name="theme-color" content="#f3f1e4" />
     <!-- Mismos tamaños que en Foto.tsx, para no bajar dos versiones de la misma foto. -->
     <link rel="preload" as="image" type="image/webp" href="/src/img/vero-portada.webp" imagesrcset="/src/img/800/vero-portada.webp 800w, /src/img/vero-portada.webp 1220w" imagesizes="(max-width: 860px) 62vw, 800px" />
-    <link rel="preload" as="font" type="font/woff2" href="/src/fuentes/archivo.woff2" crossorigin />
     <link rel="icon" href="./favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Vero García, profesora de arte" />
@@ -19,14 +18,10 @@
   <body>
     <!-- Pantalla de carga: va acá para que aparezca antes de que baje el resto. La despide src/entrada.ts -->
     <div class="entrada" id="entrada">
-      <div class="telon"></div>
       <div class="centro" role="status">
-        <span class="logo" role="img" aria-label="Vero García, profesora de arte">
-          <span class="sello" aria-hidden="true"><img src="/src/img/aro.webp" alt="" /><b>VG</b></span>
-          <span>Vero García<small>Profesora de arte</small></span>
-        </span>
-        <p>Preparando los colores</p>
+        <span class="logo" role="img" aria-label="Vero García, profesora de arte">Vero García</span>
         <span class="carga" aria-hidden="true"></span>
+        <p>Preparando los colores</p>
       </div>
     </div>
     <script>

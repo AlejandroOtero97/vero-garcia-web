@@ -63,9 +63,9 @@ export function Dibujo({ cual }: { cual: Herramienta }) {
     <svg key={cual} width="1" height="1" className={cual}>
       <defs>
         <linearGradient id="mango" x1="0" x2="1">
-          <stop offset="0" stopColor="#2c150d" />
-          <stop offset=".35" stopColor="#b65a39" />
-          <stop offset="1" stopColor="#43200f" />
+          <stop offset="0" stopColor="#1c2210" />
+          <stop offset=".35" stopColor="#6f7f3b" />
+          <stop offset="1" stopColor="#2b3514" />
         </linearGradient>
         <linearGradient id="virola" x1="0" x2="1">
           <stop offset="0" stopColor="#6c727c" />

@@ -201,20 +201,20 @@ export default function Taller({ cual, elegir }: { cual: string; elegir: (id: st
     c.width = 1200
     c.height = 1420
     const x = c.getContext('2d')!
-    x.fillStyle = '#f8f1e8'
+    x.fillStyle = '#f3f1e4'
     x.fillRect(0, 0, 1200, 1420)
     x.drawImage(hoja, 200, 170, 800, 1000)
-    x.shadowColor = 'rgba(46,26,17,.4)'
+    x.shadowColor = 'rgba(30,40,10,.4)'
     x.shadowBlur = 40
     x.shadowOffsetY = 26
     x.drawImage(i, 200 - 0.1048 * 1010, 170 - 0.0839 * 1205, 1010, 1205)
     x.shadowColor = 'transparent'
-    x.fillStyle = '#2a1a14'
+    x.fillStyle = '#232a14'
     x.textAlign = 'center'
     x.font = "750 30px 'Archivo Variable', sans-serif"
     x.fillText(nombre.trim() ? `${proyecto.obra}, por ${nombre.trim()}` : proyecto.obra, 600, 1345)
     x.font = "450 22px 'Archivo Variable', sans-serif"
-    x.fillStyle = '#655047'
+    x.fillStyle = '#55593f'
     x.fillText(`Curso de ${curso.nombre} con Vero García`, 600, 1380)
     return new Promise<Blob>((ok, mal) => c.toBlob((b) => (b ? ok(b) : mal(new Error('sin imagen'))), 'image/jpeg', 0.9))
   }
@@ -294,7 +294,7 @@ export default function Taller({ cual, elegir }: { cual: string; elegir: (id: st
             </label>
             <div className="acciones">
               <a
-                className="trazo"
+                className="pastilla"
                 href={whatsapp(`${quien}Hice "${proyecto.obra}" en tu web y quiero aprender a hacerlo de verdad. ¿Cómo es el curso de ${curso.nombre}?`)}
                 {...externo}
               >
@@ -323,7 +323,7 @@ export default function Taller({ cual, elegir }: { cual: string; elegir: (id: st
                 </li>
               ))}
             </ol>
-            <button className="trazo" type="button" disabled={etapa !== 'lista'} onClick={hacer}>
+            <button className="pastilla" type="button" disabled={etapa !== 'lista'} onClick={hacer}>
               {actual?.boton ?? 'Un momento'}
             </button>
           </>

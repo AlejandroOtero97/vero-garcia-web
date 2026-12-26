@@ -1,6 +1,4 @@
 import { useRef, useState } from 'react'
-import * as manchas from '../manchas'
-import { Salpicado } from '../Salpicado'
 import { useAyudante } from './Ayudante'
 import { BOTONES, FRECUENTES } from './frecuentes'
 import './preguntar.css'
@@ -11,10 +9,10 @@ export function Preguntar() {
   const [texto, setTexto] = useState('')
   const campo = useRef<HTMLInputElement>(null)
   return (
-    <section className="preguntar" id="preguntas">
-      <Salpicado manchas={manchas.PREGUNTAS} />
+    <section className="preguntar" id="preguntas" data-trazo=".2 .03, .04 .3, .09 .78, .4 .99, .82 1.02" data-trazo-cel=".5 0, .97 .06, .98 .9">
       <div>
-        <h2>¿Qué querés saber?</h2>
+        <p className="rotulo">01 · Preguntas</p>
+        <h2>¿Qué querés <i>saber</i>?</h2>
         <form
           onSubmit={(e) => {
             e.preventDefault()
@@ -37,7 +35,7 @@ export function Preguntar() {
               enterKeyHint="send"
               placeholder="¿Cuánto sale el de velas?"
             />
-            <button className="trazo">Preguntar</button>
+            <button className="pastilla">Preguntar</button>
           </div>
         </form>
         <div className="opciones" role="group" aria-label="Preguntas frecuentes">
@@ -47,13 +45,12 @@ export function Preguntar() {
             </button>
           ))}
         </div>
-      </div>
-      <div className="directo">
-        <h3>¿Ya sabés qué querés?</h3>
-        <p>Tocá unas opciones y te queda el mensaje de WhatsApp escrito, listo para mandárselo a Vero.</p>
-        <button className="trazo claro" type="button" onClick={() => abrir({ vista: 'mensaje' })}>
-          Armar mi mensaje
-        </button>
+        <p className="directo">
+          ¿Ya sabés qué querés?{' '}
+          <button className="enlace" type="button" onClick={() => abrir({ vista: 'mensaje' })}>
+            Armar mi mensaje
+          </button>
+        </p>
       </div>
     </section>
   )

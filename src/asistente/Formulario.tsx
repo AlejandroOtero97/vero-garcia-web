@@ -220,15 +220,15 @@ export function Formulario({ pedido, cambiar, elegir }: Props) {
           </button>
         )}
         {paso === 'listo' ? (
-          <a className="trazo" href={enlace(pedido)} {...externo} onClick={() => setMandado(true)}>
+          <a className="pastilla" href={enlace(pedido)} {...externo} onClick={() => setMandado(true)}>
             {mandado ? 'Abrir WhatsApp otra vez' : 'Mandar por WhatsApp'}
           </a>
         ) : paso === 'datos' ? (
-          <button className="trazo" form="datos">
+          <button className="pastilla" form="datos">
             Ver mi mensaje
           </button>
         ) : paso === 'consultas' || pedido[paso] ? (
-          <button className="trazo" type="button" onClick={seguir}>
+          <button className="pastilla" type="button" onClick={seguir}>
             Seguir
           </button>
         ) : (

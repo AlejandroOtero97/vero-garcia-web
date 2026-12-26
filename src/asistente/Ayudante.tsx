@@ -54,7 +54,7 @@ function Flotante({ abrir }: { abrir: () => void }) {
   useEffect(() => {
     const mirar = () => {
       const seccion = document.getElementById('preguntas')
-      const portada = document.querySelector('.portada .oficio')
+      const portada = document.querySelector('.portada .saludo')
       const vistos = new Set<Element>()
       const ojo = new IntersectionObserver(
         (es) => {

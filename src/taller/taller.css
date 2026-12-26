@@ -3,34 +3,33 @@
 .pared { grid-area: 1 / 2 / 3 / 3; align-self: center; }
 .modelos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px 14px; }
 .modelos button { padding: 0; border: 0; background: none; color: var(--humo); font: 600 14.500px/1.2 var(--letra); display: grid; gap: 8px; align-content: start; cursor: pointer; }
-.modelos img { width: 100%; height: auto; border-radius: 6px; transition: translate .25s; }
+.modelos img { width: 100%; height: auto; border-radius: 50%; transition: translate .25s; }
 .modelos button:hover img { translate: 0 -4px; }
 .modelos [aria-pressed='true'] { color: var(--tinta); }
-.modelos [aria-pressed='true'] img { outline: 3px solid var(--barro); outline-offset: 3px; }
+.modelos [aria-pressed='true'] img { outline: 3px solid var(--musgo); outline-offset: 3px; }
 
 .mesa-pasos { display: grid; gap: 20px; justify-items: start; align-content: start; min-height: 330px; }
-.mesa-pasos h3 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -.025em; }
+.mesa-pasos h3 { font-size: clamp(34px, 3.4vw, 48px); }
 .mesa-pasos p { color: var(--humo); max-width: 30em; }
 .mesa-pasos ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
-.mesa-pasos li { display: flex; align-items: baseline; gap: 12px; color: #7d685d; transition: color .3s; }
+.mesa-pasos li { display: flex; align-items: baseline; gap: 12px; color: #6d7254; transition: color .3s; }
 .mesa-pasos li b { width: 1.1em; font-weight: 700; font-variant-numeric: tabular-nums; }
-.mesa-pasos .hecho { text-decoration: line-through; text-decoration-color: var(--barro); text-decoration-thickness: 2px; }
+.mesa-pasos .hecho { text-decoration: line-through; text-decoration-color: var(--musgo); text-decoration-thickness: 2px; }
 .mesa-pasos .ahora { color: var(--tinta); font-size: clamp(23px, 2vw, 28px); font-weight: 750; line-height: 1.2; letter-spacing: -.02em; padding: 4px 0; }
-.mesa-pasos .trazo { border: 0; background: none; font-family: inherit; cursor: pointer; margin-left: -6px; }
-.mesa-pasos .trazo:disabled { opacity: .45; cursor: default; }
+.mesa-pasos .pastilla:disabled { opacity: .45; cursor: default; }
 .firmar { display: grid; gap: 6px; width: min(100%, 340px); font-weight: 650; }
 .mesa-pasos .acciones { align-items: center; gap: 8px 28px; }
 .aviso-guardar:empty { display: none; }
 
 .pared { padding: 9% 12%; }
-.tela { position: relative; width: min(100%, 480px, max(300px, (100svh - 230px) * .8)); aspect-ratio: .8; margin-inline: auto; background: #f7f5f0; box-shadow: 0 1px 2px rgb(46 26 17 / .3), 0 26px 44px rgb(46 26 17 / .22); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.tela { position: relative; width: min(100%, 480px, max(300px, (100svh - 230px) * .8)); aspect-ratio: .8; margin-inline: auto; background: #f7f6ea; box-shadow: 0 1px 2px rgb(30 40 10 / .3), 0 26px 44px rgb(30 40 10 / .22); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .tela canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .tela { touch-action: pan-y; }
 .marco-final { position: absolute; left: -13.24%; top: -10.1%; width: 126.3%; height: 120.5%; max-width: none; opacity: 0; scale: 1.25; pointer-events: none; }
-.terminada .marco-final { opacity: 1; scale: 1; filter: drop-shadow(0 18px 16px rgb(46 26 17 / .3)); transition: opacity .35s, scale .7s cubic-bezier(.3, 1.5, .5, 1); }
-.firma { position: absolute; right: 4.5%; bottom: 3%; z-index: 1; font: clamp(26px, 3vw, 38px)/1.1 'Mr Dafoe', cursive; color: #fbf8f1; text-shadow: 0 1px 5px rgb(46 26 17 / .6); }
+.terminada .marco-final { opacity: 1; scale: 1; filter: drop-shadow(0 18px 16px rgb(30 40 10 / .3)); transition: opacity .35s, scale .7s cubic-bezier(.3, 1.5, .5, 1); }
+.firma { position: absolute; right: 4.5%; bottom: 3%; z-index: 1; font: clamp(26px, 3vw, 38px)/1.1 'Mr Dafoe', cursive; color: #f9f8ee; text-shadow: 0 1px 5px rgb(30 40 10 / .6); }
 .util { position: absolute; left: 0; top: 0; z-index: 2; width: 0; height: 0; pointer-events: none; will-change: transform; transform: translate(78%, 60%) rotate(28deg); transition: opacity .3s; --mojado: #3d2f27; }
-.util svg { position: absolute; left: 0; top: 0; filter: drop-shadow(9px 12px 7px rgb(46 26 17 / .3)); overflow: visible; }
+.util svg { position: absolute; left: 0; top: 0; filter: drop-shadow(9px 12px 7px rgb(30 40 10 / .3)); overflow: visible; }
 .util .punta { fill: var(--mojado); }
 
 .cargando .util, .falla .util, .terminada .util { opacity: 0; }
@@ -39,11 +38,11 @@
 .util .aire { animation: aire .5s linear infinite alternate; }
 .util .fuego { transform-origin: 0 8px; animation: aire .28s ease-in-out infinite alternate; }
 @keyframes aire { from { transform: scale(.94, .9); } to { transform: scale(1.05, 1.12); } }
-.pista { position: absolute; z-index: 3; left: 50%; bottom: 4.5%; translate: -50% 0; width: max-content; max-width: 90%; padding: 9px 20px 11px; background: var(--blanco); box-shadow: 0 2px 5px rgb(46 26 17 / .25), 0 10px 24px rgb(46 26 17 / .2); display: grid; text-align: center; font-size: 15px; line-height: 1.35; color: var(--humo); pointer-events: none; animation: subir .35s backwards; }
+.pista { position: absolute; z-index: 3; left: 50%; bottom: 4.5%; translate: -50% 0; width: max-content; max-width: 90%; padding: 9px 20px 11px; background: var(--blanco); box-shadow: 0 2px 5px rgb(30 40 10 / .25), 0 10px 24px rgb(30 40 10 / .2); display: grid; text-align: center; font-size: 15px; line-height: 1.35; color: var(--humo); pointer-events: none; animation: subir .35s backwards; }
 .pista b { color: var(--tinta); font-size: 17px; }
 .con-dedo { display: none; }
 @media (hover: none), (pointer: coarse) { .con-dedo { display: inline; } .con-mouse { display: none; } }
-.cartel { width: fit-content; margin: 17% auto -4%; padding: 6px 16px; background: var(--blanco); box-shadow: 0 1px 3px rgb(46 26 17 / .22); font-size: 16px; line-height: 1.35; animation: subir .5s .4s backwards; }
+.cartel { width: fit-content; margin: 17% auto -4%; padding: 6px 16px; background: var(--blanco); box-shadow: 0 1px 3px rgb(30 40 10 / .22); font-size: 16px; line-height: 1.35; animation: subir .5s .4s backwards; }
 .falla { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 30px; text-align: center; }
 .tela { cursor: pointer; }
 @media (hover: hover) and (pointer: fine) { .lista .tela { cursor: none; } }

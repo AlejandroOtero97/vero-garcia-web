@@ -4,9 +4,8 @@ import { Preguntar } from './asistente/Preguntar'
 import { externo, INSTAGRAM, NOTA } from './contenido'
 import { Cursos } from './Cursos'
 import { Foto } from './Foto'
-import * as manchas from './manchas'
 import { Resguardo } from './Resguardo'
-import { Salpicado } from './Salpicado'
+import { Trazo } from './Trazo'
 
 const Taller = lazy(() => import('./taller/Taller'))
 
@@ -30,14 +29,10 @@ function AlAcercarse({ children }: { children: React.ReactNode }) {
   )
 }
 
-/** Foto dentro de un marco dorado antiguo. Las medidas de cada abertura están en los estilos. */
-function Cuadro({ id, alt, titulo, ancho }: { id: string; alt: string; titulo: string; ancho: number }) {
+function Colgada({ id, alt, titulo, ancho }: { id: string; alt: string; titulo: string; ancho: number }) {
   return (
     <figure className={id}>
-      <div className="marco">
-        <Foto className="foto-cuadro" nombre={id} alt={alt} ancho={ancho} />
-        <Foto nombre={`marco-${id}`} alt="" ancho={ancho} />
-      </div>
+      <Foto nombre={id} alt={alt} ancho={ancho} />
       <figcaption>{titulo}</figcaption>
     </figure>
   )
@@ -54,27 +49,24 @@ export function Inicio() {
   return (
     <>
       <main>
-        <section className="portada" id="inicio">
-          <Salpicado manchas={manchas.PORTADA} />
-          <Foto className="pintura" nombre="pintura" alt="" ancho={1100} loading="eager" />
+        <Trazo />
+        <section className="portada" id="inicio" data-trazo="1.06 .16, .85 .3, .66 .68, .52 .93, .14 .98" data-trazo-cel="1.05 .03, .9 .2, .96 .5, .5 .66, .04 .7, .02 .98">
           <h1>
             <span>Vero</span> <span>García</span>
           </h1>
-          <Foto
-            className="vero"
-            nombre="vero-portada"
-            alt="Vero García sonríe con los brazos apoyados en el respaldo de una silla de madera"
-            ancho={800}
-            loading="eager"
-            fetchPriority="high"
-          />
-          <p className="oficio">
-            Profesora de arte
-            <span>Clases online, desde donde estés</span>
-          </p>
+          <div className="arco">
+            <Foto
+              className="vero"
+              nombre="vero-portada"
+              alt="Vero García sonríe con los brazos apoyados en el respaldo de una silla de madera"
+              ancho={720}
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
           <div className="saludo">
             <p>Te enseño a pintar desde cero, online y a tu ritmo.</p>
-            <button className="trazo" type="button" onClick={() => abrir({ vista: 'mensaje' })}>
+            <button className="pastilla" type="button" onClick={() => abrir({ vista: 'mensaje' })}>
               Escribime por WhatsApp
             </button>
             <a className="enlace" href="#cursos">
@@ -86,13 +78,13 @@ export function Inicio() {
         <Preguntar />
 
         <div className="lienzo">
-          <section className="sobre" id="sobre-mi">
-            <Salpicado manchas={manchas.SOBRE} />
+          <section className="sobre" id="sobre-mi" data-trazo=".985 .1, .99 .55, .93 .97" data-trazo-cel=".5 0, .98 .05, .99 .92">
             <div className="cuadro">
               <Foto nombre="vero-muestra" alt="Vero, con micrófono y delantal, explica una técnica junto a frascos y botellas pintados con flores" ancho={680} />
             </div>
             <div className="historia">
-              <h2>Empecé a pintar como un hobby y no paré más</h2>
+              <p className="rotulo">02 · Sobre mí</p>
+              <h2>Empecé a pintar como un hobby y <i>no paré más</i></h2>
               <p>
                 Una amiga me enseñó a pintar cuando yo buscaba algo que fuera mío. Cada rato libre se me iba en eso, hasta que
                 un día empecé a enseñarlo.
@@ -119,23 +111,23 @@ export function Inicio() {
             </dl>
           </section>
 
-          <section className="pintar">
-            <Salpicado manchas={manchas.PINTAR} />
+          <section className="pintar" data-trazo=".55 .015, .06 .07, .012 .5, .018 .92" data-trazo-cel=".5 0, .02 .05, .012 .95">
+            <p className="rotulo">03 · Probá ahora</p>
             <AlAcercarse>
               <Taller cual={taller} elegir={setTaller} />
             </AlAcercarse>
           </section>
 
-          <section className="cursos" id="cursos">
-            <Salpicado manchas={manchas.CURSOS} />
+          <section className="cursos" id="cursos" data-trazo=".016 .08, .01 .35, .014 .65, .012 .9, .06 .985" data-trazo-cel=".5 0, .97 .03, .985 .5, .98 .97">
+            <p className="rotulo">04 · Cursos</p>
             <Cursos probar={probar} />
           </section>
         </div>
 
-        <section className="cursada" id="como-se-cursa">
-          <Salpicado manchas={manchas.CURSADA} />
+        <section className="cursada" id="como-se-cursa" data-trazo=".3 .01, .75 .03, .985 .16, .99 .62, .75 .985" data-trazo-cel=".5 0, .02 .04, .012 .96">
           <div className="titulo">
-            <h2>Clases online, cuando vos quieras</h2>
+            <p className="rotulo">05 · Cómo se cursa</p>
+            <h2>Clases online, cuando <i>vos quieras</i></h2>
             <p>Empezás el día que te quede bien, desde tu casa y a tu ritmo. No hay que esperar a marzo ni tener experiencia.</p>
           </div>
           <article className="casa">
@@ -167,34 +159,33 @@ export function Inicio() {
           </article>
         </section>
 
-        <section className="egresadas">
-          <Salpicado manchas={manchas.EGRESADAS} />
+        <section className="egresadas" data-trazo=".4 .02, .02 .34, .016 .7, .3 .985" data-trazo-cel=".5 0, .97 .03, .98 .96">
           <div className="texto">
-            <h2>Verlas recibir el diploma me llena de orgullo</h2>
+            <h2>Verlas recibir el diploma me llena de <i>orgullo</i></h2>
             <p>
               Los títulos tienen el aval del Conservatorio Grassi. La idea es que después puedas vender lo que hacés, emprender
               o abrir tu propio taller.
             </p>
           </div>
-          <Cuadro
+          <Colgada
             id="grupo"
             ancho={860}
             alt="Vero, con delantal rojo, abrazada a más de veinte egresadas que muestran sus diplomas"
             titulo="Entrega de diplomas, Conservatorio Grassi"
           />
-          <Cuadro
+          <Colgada
             id="mesa"
             ancho={420}
             alt="Cinco alumnas pintan sobre tela en una mesa, con Vero de pie detrás de ellas"
             titulo="Pintura sobre tela"
           />
-          <Cuadro
+          <Colgada
             id="diploma"
             ancho={310}
             alt="Vero junto a una alumna que muestra su diploma"
             titulo="Con su diploma"
           />
-          <Cuadro
+          <Colgada
             id="salon"
             ancho={520}
             alt="Un salón lleno de alumnas pintando en varias mesas, con Vero de pie entre ellas"
@@ -202,7 +193,7 @@ export function Inicio() {
           />
         </section>
 
-        <section className="medios">
+        <section className="medios" data-trazo=".52 .05, .47 .4, .52 .75, .4 .96" data-trazo-cel=".5 0, .03 .03, .015 .5, .015 .93, .3 .998">
           <div className="viaje">
             <h2>
               De Aldo Bonzi
@@ -222,7 +213,7 @@ export function Inicio() {
                 <dd>Vuelvo a Brasil para la Mega Artesanal.</dd>
               </div>
             </dl>
-            <a className="trazo" href={NOTA} {...externo}>
+            <a className="pastilla" href={NOTA} {...externo}>
               Leer la nota en Buenas Noticias
             </a>
           </div>
@@ -230,11 +221,10 @@ export function Inicio() {
         </section>
 
         <section className="contacto" id="contacto">
-          <Salpicado manchas={manchas.CONTACTO} />
           <h2>¿Pintamos?</h2>
           <p>Contestá unas preguntas cortas y el mensaje se arma solo, listo para mandar.</p>
           <div className="acciones">
-            <button className="trazo claro" type="button" onClick={() => abrir({ vista: 'mensaje' })}>
+            <button className="pastilla claro" type="button" onClick={() => abrir({ vista: 'mensaje' })}>
               Escribime por WhatsApp
             </button>
             <a className="enlace" href={INSTAGRAM} {...externo}>

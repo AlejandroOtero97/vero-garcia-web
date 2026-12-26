@@ -316,7 +316,7 @@ export class Motor {
       x.font = `64px ${familia}`
       x.textAlign = 'right'
       x.fillStyle = '#fbf8f1'
-      x.shadowColor = 'rgba(46,26,17,.55)'
+      x.shadowColor = 'rgba(30,40,10,.55)'
       x.shadowBlur = 7
       x.fillText(nombre, ANCHO - 36, ALTO - 42, 460)
     }
