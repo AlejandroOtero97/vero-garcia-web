@@ -65,10 +65,10 @@ export function Inicio() {
           />
           <p className="oficio">
             Profesora de arte
-            <span>Aldo Bonzi, Boedo y online</span>
+            <span>Clases online, desde donde estés</span>
           </p>
           <div className="saludo">
-            <p>Te enseño a pintar desde cero, en el taller o desde tu casa.</p>
+            <p>Te enseño a pintar desde cero, online y a tu ritmo.</p>
             <button className="trazo" type="button" onClick={() => abrir({ vista: 'mensaje' })}>
               Escribime por WhatsApp
             </button>
@@ -130,23 +130,9 @@ export function Inicio() {
         <section className="cursada" id="como-se-cursa">
           <Salpicado manchas={manchas.CURSADA} />
           <div className="titulo">
-            <h2>Venís al taller o cursás desde tu casa</h2>
-            <p>Doy clases todo el año. Empezás cuando quieras, no hace falta esperar a marzo ni tener experiencia.</p>
+            <h2>Clases online, cuando vos quieras</h2>
+            <p>Empezás el día que te quede bien, desde tu casa y a tu ritmo. No hay que esperar a marzo ni tener experiencia.</p>
           </div>
-          <article className="taller">
-            <Foto nombre="taller" alt="Vero le muestra una técnica a un grupo de alumnas alrededor de la mesa de trabajo" ancho={680} />
-            <div>
-              <h3>En el taller</h3>
-              <ul>
-                <li>Aldo Bonzi, zona oeste</li>
-                <li>Boedo, Ciudad de Buenos Aires</li>
-                <li>En grupo, conmigo al lado</li>
-              </ul>
-              <button className="enlace" type="button" onClick={() => abrir({ vista: 'mensaje', pedido: { modalidad: undefined, consultas: ['los días y horarios'] } })}>
-                Consultar días y horarios
-              </button>
-            </div>
-          </article>
           <article className="casa">
             <Foto nombre="online" alt="Vero da una clase frente a cámara, con un pincel en la mano" ancho={680} />
             <div>
@@ -156,8 +142,21 @@ export function Inicio() {
                 <li>Las clases quedan grabadas</li>
                 <li>Grupo de WhatsApp para consultas</li>
               </ul>
-              <button className="enlace" type="button" onClick={() => abrir({ vista: 'mensaje', pedido: { modalidad: 'online' } })}>
-                Consultar por las clases online
+              <button className="enlace" type="button" onClick={() => abrir({ vista: 'mensaje' })}>
+                Quiero empezar
+              </button>
+            </div>
+          </article>
+          <article className="grupos">
+            <Foto nombre="taller" alt="Vero le muestra una técnica a un grupo de alumnas alrededor de la mesa de trabajo" ancho={680} />
+            <div>
+              <h3>En persona</h3>
+              <ul>
+                <li>Solo en ocasiones puntuales</li>
+                <li>Cuando se junta un grupo que quiere venir</li>
+              </ul>
+              <button className="enlace" type="button" onClick={() => abrir({ vista: 'mensaje', pedido: { consultas: ['si se arma algún grupo presencial'] } })}>
+                Preguntar por un grupo
               </button>
             </div>
           </article>
@@ -241,7 +240,7 @@ export function Inicio() {
       </main>
       <footer>
         <p>Vero García, La Comarca. Taller adherido al Conservatorio Grassi.</p>
-        <p>Aldo Bonzi y Boedo, Buenos Aires.</p>
+        <p>Aldo Bonzi, Buenos Aires. Clases online.</p>
       </footer>
     </>
   )

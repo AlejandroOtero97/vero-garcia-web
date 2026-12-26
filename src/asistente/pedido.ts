@@ -4,9 +4,7 @@ import { CURSOS, whatsapp } from '../contenido.ts'
 export type Pedido = {
   /** Id del curso, o 'nose' si pidió ayuda para elegir. */
   curso?: string
-  modalidad?: string
   nivel?: string
-  momento?: string
   /** "el precio", "los días y horarios"... */
   consultas: string[]
   /** Lo que escribió con sus palabras. */
@@ -18,21 +16,13 @@ export type Pedido = {
 
 export const PEDIDO_VACIO: Pedido = { consultas: [], duda: '', nombre: '', lugar: '', anotarse: false }
 
-export const MODALIDAD: Record<string, string> = {
-  bonzi: 'En el taller de Aldo Bonzi',
-  boedo: 'En el taller de Boedo',
-  taller: 'En el taller, no sé en cuál',
-  online: 'Online, desde mi casa',
-  nose: 'Todavía no sé',
-}
 export const NIVEL: Record<string, string> = {
   cero: 'Nunca lo hice, empiezo de cero',
   algo: 'Algo hice',
   formada: 'Ya tengo formación o doy clases',
 }
-export const MOMENTO: Record<string, string> = { manana: 'A la mañana', tarde: 'A la tarde', noche: 'A la noche', finde: 'Fin de semana', cualquiera: 'Cualquier horario' }
 /** Lo que se puede marcar en el formulario. */
-export const CONSULTAS = ['el precio', 'las formas de pago', 'los días y horarios', 'los materiales', 'la dirección exacta', 'cuándo puedo empezar']
+export const CONSULTAS = ['el precio', 'las formas de pago', 'los materiales', 'cómo se ven las clases']
 
 export const nombreCurso = (id?: string) => CURSOS.find((c) => c.id === id)?.nombre
 
@@ -53,9 +43,7 @@ export function redactar(p: Pedido) {
         ? '*Quiero que me ayudes a elegir un curso.*'
         : '*Tengo una consulta.*'
   const filas = [
-p.modalidad && ['Cómo', minuscula(MODALIDAD[p.modalidad])],
     p.nivel && ['Experiencia', minuscula(NIVEL[p.nivel])],
-    p.momento && ['Puedo', minuscula(MOMENTO[p.momento])],
     p.consultas.length && ['Quiero saber', enumerar(p.consultas)],
     p.duda.trim() && ['Mi pregunta', p.duda.trim()],
   ].filter((f): f is string[] => Array.isArray(f))

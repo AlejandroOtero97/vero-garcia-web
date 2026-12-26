@@ -116,7 +116,7 @@ export function Cursos({ probar }: { probar: (id: string) => void }) {
       </div>
       <div className="ayuda">
         <h4>¿No sabés por cuál empezar?</h4>
-        <p>Son tres preguntas cortas y te recomiendo uno.</p>
+        <p>Son dos preguntas cortas y te recomiendo uno.</p>
         <button className="trazo claro" type="button" onClick={() => abrir({ vista: 'chat', texto: 'Ayudame a elegir' })}>
           Ayudame a elegir
         </button>

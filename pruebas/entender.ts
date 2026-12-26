@@ -9,7 +9,7 @@ for (const linea of lineas) {
   if (!linea.trim() || linea.startsWith('#')) continue
   const [frase, esperado] = linea.split(' => ')
   const e = entender(frase)
-  const hay = new Set([...e.temas, ...e.cursos.map((c) => '@' + c), e.lugar && '>' + e.lugar.nombre, e.modalidad && 'm:' + e.modalidad, e.nivel && 'n:' + e.nivel, e.nombre && 'soy:' + e.nombre, !e.temas.length && !e.cursos.length && 'nada'])
+  const hay = new Set([...e.temas, ...e.cursos.map((c) => '@' + c), e.lugar && '>' + e.lugar, e.nivel && 'n:' + e.nivel, e.nombre && 'soy:' + e.nombre, !e.temas.length && !e.cursos.length && 'nada'])
   // "nada" es que no entendió ningún tema ni curso; "a/b" acepta cualquiera de los dos.
   const ok = esperado
     .trim()
@@ -27,11 +27,11 @@ if (mal.length) {
 // Conversaciones enteras: que no se rompa, que siempre conteste y que el mensaje final sea exacto.
 import { CHARLA_NUEVA, contestar } from '../src/asistente/charla.ts'
 import { redactar } from '../src/asistente/pedido.ts'
-import { TEMAS } from '../src/asistente/respuestas.ts'
+import { CHARLA, TEMAS } from '../src/asistente/respuestas.ts'
 import { TEMAS_CLAVES } from '../src/asistente/claves.ts'
 
 const SIN_TEMA = ['saludo', 'gracias', 'chau', 'informacion']
-for (const id of Object.keys(TEMAS_CLAVES)) if (!TEMAS[id] && !SIN_TEMA.includes(id)) throw new Error(`Falta la respuesta de "${id}"`)
+for (const id of Object.keys(TEMAS_CLAVES)) if (!TEMAS[id] && !CHARLA[id] && !SIN_TEMA.includes(id)) throw new Error(`Falta la respuesta de "${id}"`)
 for (const [id, t] of Object.entries(TEMAS)) for (const s of t.sigue ?? []) if (!TEMAS[s]) throw new Error(`"${id}" sigue con "${s}", que no existe`)
 
 const charlar = (...frases: string[]) => frases.reduce(contestar, CHARLA_NUEVA)
@@ -61,8 +61,9 @@ console.log('Conversaciones: bien')
 if (process.argv[2] === 'ver')
   for (const charla of [
     ['cuanto sale', 'velas', 'y resina?', 'soy Marta de cordoba', 'si'],
-    ['no se cual elegir', 'Flores', 'no', 'desde mi casa'],
-    ['hola info', 'precio y horario de textil en boedo', 'puedo pagar en cuotas?', 'quiero anotarme'],
+    ['no se cual elegir', 'Flores', 'no'],
+    ['hola como andas', 'bien y vos?', 'vos quien sos', 'que dias y horarios hay', 'es presencial?', 'capital de francia', 'asdf'],
+    ['hola info', 'precio y horario de textil online', 'puedo pagar en cuotas?', 'quiero anotarme'],
     ['mi nieta de 10 puede ir?', 'asdf qwer', 'zzzz'],
     ['tengo artrosis en las manos, puedo hacer country?'],
   ]) {

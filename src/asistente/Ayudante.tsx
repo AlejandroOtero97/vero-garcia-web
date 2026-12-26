@@ -12,7 +12,7 @@ type Abrir = { vista: Vista; /** Pregunta que se manda al abrir el chat. */ text
 const Contexto = createContext<{ abrir: (a: Abrir) => void }>({ abrir: () => {} })
 export const useAyudante = () => useContext(Contexto)
 
-const LUGAR = 'vero-ayudante-2'
+const LUGAR = 'vero-ayudante-3'
 /** La charla sobrevive a ir a WhatsApp y volver, aunque el celular recargue la página. */
 function recordar(): Charla {
   try {

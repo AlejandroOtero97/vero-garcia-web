@@ -18,7 +18,7 @@ Se publica sola en https://alejandrootero97.github.io/vero-garcia-web/ con cada 
 
 Contesta sin inteligencia artificial, sin servidor y sin costo: todo corre en el navegador. Está en `src/asistente/`:
 
-- `datos.ts`: **precio, horarios, materiales, formas de pago y otros datos que faltan.** Mientras estén en `null`, el ayudante los pasa como pregunta al mensaje para Vero. Al completarlos, los contesta solo.
+- `datos.ts`: **precio, materiales, formas de pago y otros datos que faltan.** Mientras estén en `null`, el ayudante los pasa como pregunta al mensaje para Vero. Al completarlos, los contesta solo.
 - `respuestas.ts`: qué contesta en cada tema.
 - `claves.ts`: las maneras de preguntar cada cosa.
 - `audios/`: si se agrega, por ejemplo, `audios/precio.mp3` o `.m4a` (el nombre es el del tema), el botón "Escuchar" pasa ese audio en vez de la voz del aparato.

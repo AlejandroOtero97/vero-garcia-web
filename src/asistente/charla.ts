@@ -2,8 +2,8 @@
 import { CURSOS } from '../contenido.ts'
 import { DATOS, type Dato } from './datos.ts'
 import { entender, limpiar, parecidos } from './entender.ts'
-import { enumerar, MODALIDAD, NIVEL, PEDIDO_VACIO, type Pedido } from './pedido.ts'
-import { FRECUENTES, GUSTOS, TEMAS, type Accion } from './respuestas.ts'
+import { enumerar, NIVEL, PEDIDO_VACIO, type Pedido } from './pedido.ts'
+import { CHARLA, FRECUENTES, GUSTOS, TEMAS, type Accion } from './respuestas.ts'
 
 /** Un botón del chat: manda un texto como si lo hubieran escrito, o hace algo. */
 export type Opcion = { texto: string; accion?: Accion | 'preguntar' }
@@ -15,7 +15,7 @@ export type Charla = {
   fallos: number
   /** Última pregunta que no se entendió, por si quiere mandársela a Vero. */
   suelta?: string
-  guia?: 'gusto' | 'nivel' | 'modalidad'
+  guia?: 'gusto' | 'nivel'
 }
 
 const opcion = (id: string): Opcion => ({ texto: TEMAS[id].boton! })
@@ -26,7 +26,7 @@ const NO = new Set('no,nop,no gracias,nada,ninguno,ninguna,no quiero,ninguna de 
 
 export const SALUDO: Mensaje = {
   de: 'ayudante',
-  texto: 'Hola, soy el ayudante automático de Vero. Escribime tu pregunta como te salga, o tocá una de estas:',
+  texto: 'Hola, soy el ayudante de Verónica. Las clases son online y las hacés cuando quieras. Escribime tu pregunta como te salga, o tocá una de estas:',
   opciones: opciones(FRECUENTES),
 }
 export const CHARLA_NUEVA: Charla = { mensajes: [SALUDO], pedido: PEDIDO_VACIO, fallos: 0 }
@@ -39,7 +39,7 @@ function valor(clave: keyof typeof DATOS, curso?: string): string | null {
   return (curso && d[curso]) || d.todos || null
 }
 
-const preguntaGusto: Mensaje = { de: 'ayudante', texto: '¡Vamos! Son tres preguntas. ¿Qué te gusta más?', opciones: GUSTOS.map(([texto]) => ({ texto })) }
+const preguntaGusto: Mensaje = { de: 'ayudante', texto: '¡Vamos! Son dos preguntas. ¿Qué te gusta más?', opciones: GUSTOS.map(([texto]) => ({ texto })) }
 
 function ficha(id: string): Mensaje {
   const c = CURSOS.find((x) => x.id === id)!
@@ -58,18 +58,15 @@ export function contestar(charla: Charla, texto: string): Charla {
 
   // Se guarda todo lo que contó, para no volver a preguntarlo en el mensaje.
   if (e.nombre) pedido.nombre = e.nombre
-  if (e.lugar) pedido.lugar = e.lugar.nombre
-  if (e.modalidad && !(e.modalidad === 'taller' && ['bonzi', 'boedo'].includes(pedido.modalidad ?? ''))) pedido.modalidad = e.modalidad
+  if (e.lugar) pedido.lugar = e.lugar
   if (e.nivel) pedido.nivel = e.nivel
-  if (e.momento) pedido.momento = e.momento
   if (e.cursos.length) pedido.curso = e.cursos[0]
 
   // En medio de las preguntas para elegir curso.
   if (charla.guia) {
     const gusto = GUSTOS.find(([t]) => t === texto)?.[1] ?? e.cursos[0]
     const nivel = Object.entries(NIVEL).find(([, t]) => t === texto)?.[0] ?? e.nivel
-    const modo = Object.entries(MODALIDAD).find(([, t]) => t === texto)?.[0] ?? e.modalidad
-    const otraCosa = e.temas.some((t) => !['elegir', 'online', 'donde', 'experiencia', 'lista'].includes(t))
+    const otraCosa = e.temas.some((t) => !['elegir', 'online', 'experiencia', 'lista'].includes(t))
     if (!otraCosa) {
       if (charla.guia === 'gusto' && gusto) {
         pedido.curso = gusto
@@ -79,16 +76,10 @@ export function contestar(charla: Charla, texto: string): Charla {
       }
       if (charla.guia === 'nivel' && (nivel || SI.has(plano) || NO.has(plano))) {
         pedido.nivel = nivel ?? (SI.has(plano) ? 'algo' : 'cero')
-        nueva.guia = 'modalidad'
-        de({ texto: 'Última: ¿dónde te gustaría cursar?', opciones: Object.values(MODALIDAD).map((t) => ({ texto: t })) })
-        return nueva
-      }
-      if (charla.guia === 'modalidad' && (modo || /no se/.test(plano))) {
-        pedido.modalidad = modo ?? 'nose'
         const id = pedido.curso!
         de({ texto: id === 'mixmedia' && pedido.nivel === 'formada' ? 'Para vos, el máster en Mix media: dura 1 año y es para quienes ya tienen formación.' : `Para vos, ${CURSOS.find((c) => c.id === id)!.nombre}.` })
         mensajes.push(ficha(id))
-        de({ texto: '¿Le mandamos un mensaje a Vero? Ya anoté lo que me contaste.', accion: 'mensaje', opciones: opciones(['precio', 'horarios', 'elegir']) })
+        de({ texto: '¿Le mandamos un mensaje a Vero? Ya anoté lo que me contaste.', accion: 'mensaje', opciones: opciones(['precio', 'materiales', 'elegir']) })
         nueva.tema = undefined
         return nueva
       }
@@ -101,7 +92,7 @@ export function contestar(charla: Charla, texto: string): Charla {
     }
   }
 
-  let temas = e.temas
+  let temas = plano === 'bien' ? ['bien'] : plano === 'te quiero' ? ['piropo'] : e.temas
   const social = temas[0]
   const antes = charla.mensajes.filter((m) => m.de === 'ayudante').pop()
 
@@ -124,42 +115,43 @@ export function contestar(charla: Charla, texto: string): Charla {
     de({ texto: 'Sí, contame qué te interesa saber. Podés escribirlo o tocar una opción:', opciones: opciones(['lista', ...FRECUENTES]) })
     return nueva
   }
-  temas = temas.filter((t) => TEMAS[t])
+  temas = temas.filter((t) => TEMAS[t] || CHARLA[t])
 
   // "¿Y el de resina?" sigue hablando de lo último que se preguntó.
   if (!temas.length && e.cursos.length && charla.tema && TEMAS[charla.tema]?.porCurso) temas = [charla.tema]
 
   if (!temas.length && e.cursos.length) {
     e.cursos.slice(0, 2).forEach((id) => mensajes.push(ficha(id)))
-    de({ texto: '¿Qué más querés saber?', opciones: opciones(['precio', 'horarios', 'materiales', 'inscripcion']) })
+    de({ texto: '¿Qué más querés saber?', opciones: opciones(['precio', 'materiales', 'online', 'inscripcion']) })
     nueva.tema = undefined
     return nueva
   }
 
   if (!temas.length) {
-    if (e.lugar || e.modalidad || e.nivel || e.momento || e.nombre) {
-      if (e.lugar)
-        de({
-          texto: e.lugar.cerca
-            ? `Desde ${e.lugar.nombre} podés ir al taller de Aldo Bonzi o al de Boedo, o cursar online desde tu casa.`
-            : `Desde ${e.lugar.nombre} podés cursar online. Las clases quedan grabadas y hay un grupo de WhatsApp para consultas.`,
-        })
+    if (e.lugar || e.nivel || e.nombre) {
+      if (e.lugar) de({ texto: `Desde ${e.lugar} podés cursar sin problema: las clases son online. Quedan grabadas y hay un grupo de WhatsApp para consultas.` })
       else if (e.nombre) de({ texto: `¡Hola, ${e.nombre}!` })
       else de({ texto: 'Perfecto, lo anoto.' })
-      if (e.lugar && !e.lugar.cerca) pedido.modalidad ??= 'online'
-      de({ texto: '¿Qué más querés saber?', opciones: opciones(pedido.curso ? ['precio', 'horarios', 'inscripcion'] : ['lista', 'elegir', 'precio', 'horarios']) })
+      de({ texto: '¿Qué más querés saber?', opciones: opciones(pedido.curso ? ['precio', 'materiales', 'inscripcion'] : ['lista', 'elegir', 'precio', 'materiales']) })
       return nueva
     }
     nueva.fallos = charla.fallos + 1
     nueva.suelta = texto
     const ids = parecidos(texto).filter((id) => TEMAS[id]?.boton)
     de({
-      texto:
-        nueva.fallos > 1
-          ? 'Esta tampoco la entendí, perdón. Lo mejor es que te conteste Vero. ¿Le mando tu pregunta tal como la escribiste?'
-          : 'Esa no la entendí bien. ¿Es alguna de estas? Si no, se la mandamos a Vero tal como la escribiste.',
-      opciones: [{ texto: 'Preguntárselo a Vero', accion: 'preguntar' }, ...opciones(nueva.fallos > 1 ? ['elegir', 'lista'] : [...new Set([...ids, ...FRECUENTES])].slice(0, 5))],
+      texto: nueva.fallos > 1 ? 'Para esa tampoco estoy preparado, perdón. Esto es lo que sé contestar:' : 'No estoy preparado para esa pregunta, pero podés usar alguna de estas:',
+      opciones: [
+        ...opciones([...new Set([...ids, ...(nueva.fallos > 1 ? ['lista', ...FRECUENTES] : FRECUENTES)])].slice(0, 6)),
+        // Un "asdf" no tiene sentido mandárselo; una pregunta entera, sí.
+        ...(e.largo >= 3 ? [{ texto: 'Preguntárselo a Vero', accion: 'preguntar' as const }] : []),
+      ],
     })
+    return nueva
+  }
+
+  const suelto = CHARLA[temas[0]]
+  if (suelto) {
+    de({ texto: suelto, opciones: opciones(FRECUENTES) })
     return nueva
   }
 
@@ -171,13 +163,10 @@ export function contestar(charla: Charla, texto: string): Charla {
   temas = temas.filter((t) => t !== 'elegir' || temas.length === 1)
 
   const curso = CURSOS.find((c) => c.id === pedido.curso)
-  const ctx = { curso, modalidad: pedido.modalidad }
+  const ctx = { curso }
   const faltan: string[] = []
   let accion: Accion | undefined
-  if (e.lugar && !temas.includes('donde') && !e.lugar.cerca) {
-    pedido.modalidad ??= 'online'
-    if (!temas.includes('online') && !temas.includes('paises')) de({ texto: `Desde ${e.lugar.nombre} podés cursar online, y las clases quedan grabadas.` })
-  }
+  if (e.lugar && !temas.some((t) => ['donde', 'online', 'paises', 'presencial'].includes(t))) de({ texto: `Desde ${e.lugar} podés cursar sin problema, porque las clases son online.` })
   if (temas.includes('elegir')) e.cursos.slice(0, 2).forEach((id) => mensajes.push(ficha(id)))
   for (const id of temas) {
     const t = TEMAS[id]
@@ -192,7 +181,7 @@ export function contestar(charla: Charla, texto: string): Charla {
     pedido.consultas = [...new Set([...pedido.consultas, ...faltan])]
     // Situaciones personales: se le pasa la frase tal cual, dice más que cualquier resumen.
     if (temas.some((t) => ['accesibilidad', 'chicos', 'ventas', 'regalo'].includes(t)) && !directo) pedido.duda = texto
-const deCurso = curso && temas.every((t) => TEMAS[t].porCurso) ? ` de ${curso.nombre}` : ''
+    const deCurso = curso && temas.every((t) => TEMAS[t].porCurso) ? ` de ${curso.nombre}` : ''
     de({ texto: `${enumerar(faltan).replace(/^./, (l) => l.toUpperCase())}${deCurso}: eso te lo contesta Vero. Ya lo anoté en tu mensaje.` })
     accion ??= 'mensaje'
   }

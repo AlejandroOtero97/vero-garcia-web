@@ -5,7 +5,7 @@
 import { CURSOS, type Curso } from '../contenido.ts'
 import { type Clave } from './datos.ts'
 
-export type Contexto = { curso?: Curso; modalidad?: string }
+export type Contexto = { curso?: Curso }
 export type Accion = 'mensaje' | 'guia' | 'mini' | 'instagram' | 'ingresar'
 export type Tema = {
   /** Cómo se lee en un botón. Sin esto, no se ofrece. */
@@ -28,14 +28,14 @@ export const TEMAS: Record<string, Tema> = {
   descuentos: { dato: 'descuentos', pide: 'si hay descuentos', sigue: ['precio', 'pagos'] },
   horarios: {
     boton: '¿Qué días y horarios hay?',
-    sabe: 'Hay clases todo el año, en Aldo Bonzi, en Boedo y online.',
-    dato: 'horarios', pide: 'los días y horarios', porCurso: true, sigue: ['donde', 'inicio', 'precio'],
+    sabe: 'No hay días ni horarios fijos: las clases son online y quedan grabadas, así que las hacés cuando vos quieras.',
+    sigue: ['online', 'duracion', 'precio'],
   },
   inicio: {
     boton: '¿Cuándo empiezan?',
     sabe: ({ curso }) =>
-      curso?.id === 'sustentable' ? 'Arte sustentable es un curso nuevo y empieza en 2027.' : 'Podés empezar cuando quieras. Vero da clases todo el año, no hay que esperar a marzo.',
-    sigue: ['horarios', 'inscripcion', 'precio'],
+      curso?.id === 'sustentable' ? 'Arte sustentable es un curso nuevo y empieza en 2027.' : 'Cuando vos quieras. Las clases son online, así que podés empezar en cualquier momento del año.',
+    sigue: ['inscripcion', 'duracion', 'precio'],
   },
   duracion: {
     boton: '¿Cuánto dura?',
@@ -47,26 +47,29 @@ export const TEMAS: Record<string, Tema> = {
     sigue: ['precio', 'horarios', 'titulo'],
   },
   online: {
-    boton: '¿Se puede hacer online?',
-    sabe: 'Sí. Podés cursar desde tu casa, vivas donde vivas. Las clases quedan grabadas y hay un grupo de WhatsApp para hacer consultas. Más de la mitad de las alumnas cursa así.',
-    sigue: ['plataforma', 'precio', 'materiales'],
+    boton: '¿Cómo son las clases?',
+    sabe: 'Las clases son online: las hacés desde tu casa, cuando vos quieras. Quedan grabadas y hay un grupo de WhatsApp para hacer consultas.',
+    sigue: ['precio', 'materiales', 'presencial'],
   },
   plataforma: {
-    boton: '¿Cómo se ven las clases online?',
-    sabe: 'Las clases online quedan grabadas, así que las podés ver con calma, y hay un grupo de WhatsApp para preguntar lo que no te salga.',
-    dato: 'plataforma', pide: 'cómo se ven las clases online', sigue: ['online', 'precio'],
+    sabe: 'Las clases son online y quedan grabadas, así que las mirás con calma y las veces que quieras. Además hay un grupo de WhatsApp para preguntar lo que no te salga.',
+    dato: 'plataforma', pide: 'cómo se ven las clases', sigue: ['precio', 'materiales'],
   },
   grabadas: {
     boton: '¿Quedan grabadas?',
-    sabe: 'Sí, las clases online quedan grabadas. Si un día no podés, la mirás después.',
-    sigue: ['plataforma', 'precio', 'inscripcion'],
+    sabe: 'Sí, las clases quedan grabadas. Las hacés cuando vos quieras y a tu ritmo.',
+    sigue: ['precio', 'duracion', 'inscripcion'],
   },
   donde: {
-    boton: '¿Dónde queda el taller?',
-    sabe: 'Hay dos lugares: Aldo Bonzi, en zona oeste, y Boedo, en la Ciudad de Buenos Aires. Si te quedan lejos, también se puede cursar online.',
-    dato: 'direccion', pide: 'la dirección exacta', sigue: ['horarios', 'online', 'precio'],
+    sabe: 'Las clases son online, así que las hacés desde tu casa, estés donde estés.',
+    sigue: ['online', 'presencial', 'precio'],
   },
-  paises: { sabe: 'Sí. Vero tiene alumnas en distintos puntos de la Argentina y en otros países de habla hispana. Cursan online y las clases quedan grabadas.', sigue: ['plataforma', 'pagos', 'materiales'] },
+  presencial: {
+    boton: '¿Hay clases presenciales?',
+    sabe: 'Las clases son online y las hacés cuando vos quieras. Solo en ocasiones puntuales, si se junta un grupo, Vero da alguna clase presencial.',
+    dato: 'direccion', pide: 'si se arma algún grupo presencial', sigue: ['online', 'precio'],
+  },
+  paises: { sabe: 'Sí, se puede desde cualquier país: las clases son online y quedan grabadas. Vero tiene alumnas en varios países de habla hispana.', sigue: ['pagos', 'materiales', 'precio'] },
   experiencia: {
     boton: '¿Tengo que saber pintar?',
     sabe: ({ curso }) =>
@@ -77,8 +80,8 @@ export const TEMAS: Record<string, Tema> = {
   },
   edad: {
     boton: '¿Hay límite de edad?',
-    sabe: 'Nunca es tarde para empezar. Se arranca desde cero y Vero te va guiando. Si te preocupa la vista, el pulso o moverte hasta el taller, contáselo en el mensaje.',
-    sigue: ['elegir', 'online', 'horarios'],
+    sabe: 'Nunca es tarde para empezar. Se arranca desde cero y Vero te va guiando. Si te preocupa la vista, el pulso o la computadora, contáselo en el mensaje.',
+    sigue: ['elegir', 'online', 'materiales'],
   },
   chicos: { dato: 'edadMinima', pide: 'desde qué edad se puede', sigue: ['lista', 'horarios'] },
   hombres: { pide: 'si pueden cursar hombres', sigue: ['lista', 'horarios'] },
@@ -98,10 +101,11 @@ export const TEMAS: Record<string, Tema> = {
     sabe: 'Te anotás con Vero, por WhatsApp. Yo te armo el mensaje: son unas preguntas cortas y queda listo para mandar.',
     dato: 'inscripcion', accion: 'mensaje', sigue: ['precio', 'horarios'],
   },
-  cupos: { sabe: 'En el taller se cursa en grupo, con Vero al lado.', dato: 'cupos', pide: 'cuántas personas hay por grupo', sigue: ['horarios', 'donde'] },
+  cupos: { sabe: 'Las clases son online y quedan grabadas, así que cada una va a su ritmo. Para consultar está el grupo de WhatsApp.', sigue: ['online', 'precio', 'presencial'] },
   claseSuelta: { boton: '¿Hay algo más corto?', sabe: 'Los cursos de la página duran 1 año o más.', dato: 'claseSuelta', pide: 'si hay clases sueltas o algo más corto', sigue: ['claseDePrueba', 'duracion'] },
-  claseDePrueba: { sabe: 'En esta página podés probar gratis un mini taller de cada curso.', dato: 'claseDePrueba', pide: 'si se puede ir a ver una clase', accion: 'mini', sigue: ['elegir', 'donde'] },
-  recuperar: { sabe: 'Si cursás online, las clases quedan grabadas y las podés ver después.', dato: 'recuperar', pide: 'qué pasa si falto a una clase', sigue: ['horarios', 'online'] },
+  claseDePrueba: { sabe: 'En esta página podés probar gratis un mini taller de cada curso.', dato: 'claseDePrueba', pide: 'si hay una clase de prueba', accion: 'mini', sigue: ['elegir'] },
+  recuperar: { sabe: 'No te perdés nada: las clases son online y quedan grabadas, así que las hacés cuando puedas.', sigue: ['duracion', 'precio', 'inscripcion'] },
+  baja: { dato: 'baja', pide: 'qué pasa si dejo el curso', sigue: ['duracion', 'pagos'] },
   dosCursos: { dato: 'dosCursos', pide: 'si puedo hacer dos cursos a la vez', sigue: ['precio', 'horarios'] },
   diferencia: {
     boton: '¿Tecnicatura o profesorado?',
@@ -112,10 +116,10 @@ export const TEMAS: Record<string, Tema> = {
   elegir: { boton: 'Ayudame a elegir', accion: 'guia' },
   quien: {
     boton: '¿Quién es Vero?',
-    sabe: 'Verónica García enseña arte hace más de 25 años. Creó La Comarca, su taller de Aldo Bonzi, y hace más de 13 años que da formaciones con el Conservatorio Grassi. Pasaron por sus clases más de 40 mil alumnas de 7 países.',
-    sigue: ['lista', 'titulo', 'donde'],
+    sabe: 'Verónica García enseña arte hace más de 25 años. Creó La Comarca, en Aldo Bonzi, y hace más de 13 años que da formaciones con el Conservatorio Grassi. Pasaron por sus clases más de 40 mil alumnas de 7 países.',
+    sigue: ['lista', 'titulo'],
   },
-  robot: { sabe: 'Soy un ayudante automático de la página. Contesto lo que más se pregunta y, si algo no lo sé, te armo el mensaje para que te responda Vero en persona.', sigue: ['lista', 'precio', 'humano'] },
+  robot: { sabe: 'Soy el ayudante de Verónica. No soy una persona: soy un chat automático que contesta las dudas sobre sus cursos. Si algo no lo sé, te armo el mensaje para que te responda ella.', sigue: ['lista', 'precio', 'humano'] },
   humano: {
     boton: 'Quiero hablar con Vero',
     sabe: 'Vero contesta por WhatsApp. Te ayudo a armar el mensaje para que te pueda responder de una sola vez. Si preferís hablar, después le podés mandar un audio en ese mismo chat.',
@@ -124,7 +128,7 @@ export const TEMAS: Record<string, Tema> = {
   redes: { sabe: 'En Instagram hay fotos de los trabajos: es @lacomarcagarcia.', accion: 'instagram', sigue: ['lista', 'elegir'] },
   ventas: { dato: 'ventas', pide: 'si vende trabajos ya hechos', sigue: ['lista'] },
   regalo: { sabe: '¡Qué lindo regalo!', dato: 'regalo', pide: 'cómo regalar un curso', sigue: ['lista', 'precio'] },
-  accesibilidad: { sabe: 'Contáselo a Vero con confianza, así te dice cómo adaptarlo.', dato: 'accesibilidad', pide: 'cómo se adapta el curso a lo que necesito', sigue: ['online', 'donde'] },
+  accesibilidad: { sabe: 'Contáselo a Vero con confianza, así te dice cómo adaptarlo.', dato: 'accesibilidad', pide: 'cómo se adapta el curso a lo que necesito', sigue: ['online'] },
   factura: { dato: 'factura', pide: 'si hace factura', sigue: ['pagos'] },
   cuenta: { sabe: 'Para entrar, tocá "Ingresar", arriba de todo. Si te olvidaste la contraseña, ahí mismo podés pedir otra. No hace falta tener cuenta para consultar o anotarte.', accion: 'ingresar', sigue: ['inscripcion'] },
   eventos: { sabe: 'En 2026 Vero estuvo en Arte Argentino en San Pablo, con pintura en vivo, y en julio de 2027 vuelve a Brasil para la Mega Artesanal.', sigue: ['quien', 'lista'] },
@@ -132,8 +136,23 @@ export const TEMAS: Record<string, Tema> = {
   prueba: { sabe: 'Podés probar gratis un mini taller de cada curso, acá mismo en la página.', accion: 'mini', sigue: ['elegir', 'lista'] },
 }
 
+/** Charla suelta. Siempre se ofrecen las preguntas frecuentes después. */
+export const CHARLA: Record<string, string> = {
+  comoestas: '¡Muy bien, gracias por preguntar! Soy el ayudante de Verónica. ¿Qué querés saber de los cursos?',
+  bien: '¡Me alegro! ¿En qué te ayudo?',
+  capaz: 'Te cuento sobre los cursos, te ayudo a elegir uno y te armo el mensaje para Vero. Podés preguntarme, por ejemplo:',
+  piropo: '¡Gracias! Soy solo un ayudante automático, pero me pone contento. ¿Te ayudo con algún curso?',
+  enojo: 'Perdón si no te ayudé bien. Probá con una de estas, o tocá "Escribirle a Vero" arriba y te contesta ella.',
+  chiste: '¿Qué le dijo un pincel a otro? "Nos vemos a la vuelta de la tela". Mejor te cuento de los cursos:',
+  yo: 'Soy un ayudante automático, así que no tengo edad ni casa. De lo que sí sé es de los cursos de Verónica:',
+  fiestas: '¡Muchas gracias, igualmente! ¿Querés saber algo de los cursos?',
+  triste: 'Lamento que estés pasando por eso. Ojalá tengas a alguien cerca para charlarlo. Si pintar o hacer algo con las manos te da ganas, te ayudo a elegir con qué empezar.',
+  aburrida: '¡Eso tiene arreglo! Puedo ayudarte a elegir un curso, o podés probar uno de los mini talleres gratis de esta página.',
+  risa: '¡Qué bueno! ¿Te ayudo con algo de los cursos?',
+}
+
 /** Lo que se ofrece al empezar y cuando algo no se entendió. */
-export const FRECUENTES = ['precio', 'horarios', 'donde', 'online', 'experiencia', 'elegir']
+export const FRECUENTES = ['precio', 'horarios', 'online', 'materiales', 'experiencia', 'elegir']
 
 /** Gustos para elegir curso, y a cuál lleva cada uno. */
 export const GUSTOS: [string, string][] = [

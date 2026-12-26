@@ -12,15 +12,13 @@ export type Dato = string | null | { [curso: string]: string }
 export const DATOS = {
   precio: null,
   pagos: null,
-  horarios: null,
   materiales: null,
   inscripcion: null,
-  direccion: null,
+  direccion: null, // de los grupos presenciales
   claseSuelta: null,
   claseDePrueba: null,
   edadMinima: null,
-  cupos: null,
-  recuperar: null,
+  baja: null,
   plataforma: null,
   dosCursos: null,
   ventas: null,

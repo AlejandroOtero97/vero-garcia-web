@@ -2,9 +2,9 @@
  * Entiende preguntas escritas de cualquier manera, sin inteligencia artificial y sin conexión:
  *  1. limpia el texto y abre las abreviaturas de WhatsApp;
  *  2. compara las palabras por cómo suenan ("oraryos" = "horarios") y perdona errores de tipeo;
- *  3. busca qué temas, qué curso, qué lugar y qué modalidad nombró.
+ *  3. busca qué temas, qué curso, qué lugar y cuánta experiencia nombró.
  */
-import { CURSOS_CLAVES, LUGARES, MODALIDADES, MOMENTOS, NIVELES, TEMAS_CLAVES } from './claves.ts'
+import { CURSOS_CLAVES, LUGARES, NIVELES, TEMAS_CLAVES } from './claves.ts'
 
 const ABREVIATURAS: Record<string, string> = {
   q: 'que', k: 'que', ke: 'que', qe: 'que', xq: 'porque', pq: 'porque', porq: 'porque', x: 'por', tmb: 'tambien', tb: 'tambien',
@@ -115,11 +115,11 @@ const compilar = (t: Record<string, string>) =>
 
 const TEMAS = compilar(TEMAS_CLAVES)
 const CURSOS = compilar(CURSOS_CLAVES)
-const GRUPOS = { modalidad: compilar(MODALIDADES), nivel: compilar(NIVELES), momento: compilar(MOMENTOS) }
-const SITIOS = compilar(Object.fromEntries(LUGARES.map(([nombre, , claves]) => [nombre, claves])))
+const EXPERIENCIA = compilar(NIVELES)
+const SITIOS = compilar(Object.fromEntries(LUGARES.map(([nombre, claves]) => [nombre, claves])))
 
 const VOCABULARIO = new Map<string, boolean>() // sonido -> es raíz
-for (const grupo of [TEMAS, CURSOS, SITIOS, ...Object.values(GRUPOS)])
+for (const grupo of [TEMAS, CURSOS, SITIOS, EXPERIENCIA])
   for (const { patrones } of grupo)
     for (const { palabras } of patrones)
       for (const p of palabras) VOCABULARIO.set(p.raiz ? p.raiz + '*' : p.exacta!, Boolean(p.raiz))
@@ -184,7 +184,8 @@ function mejorDe(grupo: typeof TEMAS, frase: Palabra[], usadas: Set<number>, exc
 }
 
 const GENERALES = ['informacion', 'lista']
-const SOCIALES = ['saludo', 'gracias', 'chau', 'dale']
+/** Charla: solo se contesta si no preguntó nada más. */
+const SOCIALES = ['saludo', 'comoestas', 'bien', 'capaz', 'piropo', 'enojo', 'chiste', 'yo', 'fiestas', 'triste', 'aburrida', 'risa', 'gracias', 'chau']
 const NO_ES_NOMBRE = new Set(
   'de del una un uno el la los las yo tu muy re medio principiante nueva nuevo grande mayor jubilada jubilado profesora docente maestra artista alumna mama madre abuela mujer hombre argentina uruguaya chilena paraguaya boliviana peruana venezolana colombiana cordobesa portena artesana ama vecina clienta interesada quien cero discapacitada sorda zurda diabetica diestra'.split(' '),
 )
@@ -203,10 +204,8 @@ function buscarNombre(texto: string) {
 export type Entendido = {
   temas: string[]
   cursos: string[]
-  lugar?: { nombre: string; cerca: boolean }
-  modalidad?: string
+  lugar?: string
   nivel?: string
-  momento?: string
   nombre?: string
   /** Cuántas palabras escribió, ya limpias. */
   largo: number
@@ -234,24 +233,20 @@ export function entender(texto: string): Entendido {
   let serios = temas.filter((t) => !SOCIALES.includes(t))
   const edad = Number(limpiar(texto).match(/\b(?:tengo|tiene) (\d\d)\b/)?.[1])
   if (edad >= 55 && !serios.includes('edad')) serios.unshift('edad')
+  const suelta = temas.find((t) => SOCIALES.includes(t) && t !== 'saludo' && t !== 'gracias')
+  if (suelta && serios.every((t) => GENERALES.includes(t))) serios = []
   // Lo general sobra cuando también preguntó algo concreto.
   for (const general of GENERALES) if (serios.length > 1) serios = serios.filter((t) => t !== general)
-  // "Horarios en Boedo" pregunta por los horarios, no por dónde queda.
-  if (serios.length > 1 && /boedo|bonzi/.test(limpiar(texto)) && !/dond|direc|queda|llego|llegar|ubica/.test(limpiar(texto))) serios = serios.filter((t) => t !== 'donde')
+  if (/\bno (quiero|me gusta|se usar|entiendo)( \w+){0,2} online/.test(limpiar(texto)) && !serios.includes('presencial')) serios.unshift('presencial')
+  if (serios.includes('presencial')) serios = serios.filter((t) => t !== 'donde' && t !== 'online')
   if (serios.length > 2) serios = serios.filter((t) => t !== 'online')
   serios = serios.slice(0, 3)
-  const grupo = (g: typeof TEMAS) => {
-    const r = mejorDe(g, frase, new Set())
-    return r && r.puntos >= 1 ? r.id : undefined
-  }
-  const lugar = sitio && LUGARES.find(([n]) => n === sitio.id)
+  const nivel = mejorDe(EXPERIENCIA, frase, new Set())
   return {
-    temas: serios.length ? serios : cursos.length ? [] : temas.slice(0, 1),
+    temas: serios.length ? serios : cursos.length ? [] : suelta ? [suelta] : temas.slice(0, 1),
     cursos,
-    lugar: lugar ? { nombre: lugar[0], cerca: lugar[1] } : undefined,
-    modalidad: /\bno (quiero|me gusta|se usar|entiendo|puedo)( \w+){0,2} online/.test(limpiar(texto)) ? 'taller' : grupo(GRUPOS.modalidad),
-    nivel: grupo(GRUPOS.nivel),
-    momento: grupo(GRUPOS.momento),
+    lugar: sitio?.id,
+    nivel: nivel && nivel.puntos >= 1 ? nivel.id : undefined,
     nombre: buscarNombre(texto),
     largo: frase.length,
   }
