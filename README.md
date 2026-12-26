@@ -23,7 +23,7 @@ Contesta sin inteligencia artificial, sin servidor y sin costo: todo corre en el
 - `claves.ts`: las maneras de preguntar cada cosa.
 - `audios/`: si se agrega, por ejemplo, `audios/precio.mp3` o `.m4a` (el nombre es el del tema), el botón "Escuchar" pasa ese audio en vez de la voz del aparato.
 
-`npm run prueba` revisa unas 380 frases escritas como las escribe la gente (`pruebas/frases.txt`). Si aparece una pregunta que no entiende, se agrega ahí y se suma la clave.
+`npm run prueba` revisa unas 450 frases escritas como las escribe la gente (`pruebas/frases.txt`). Si aparece una pregunta que no entiende, se agrega ahí y se suma la clave.
 
 ## Login
 

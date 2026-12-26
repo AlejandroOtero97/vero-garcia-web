@@ -183,6 +183,10 @@ function mejorDe(grupo: typeof TEMAS, frase: Palabra[], usadas: Set<number>, exc
   return mejor
 }
 
+// Palabras ya pasadas por `sonido`.
+const VARIOS = /\b([2-9]|dos|tre|kuatro|sinko|seis|siet|oXo|nueb|bario|baria|multipl|muXo|muXa|par de|kuanto|kuanta) (de (los|esos|estos) )?(kurso|kursito|teknikatura|profesorado|taier)\b/
+const JUNTOS = /\b(juntos|juntas|a la vez|ambos|ambas|los dos|las dos|los tres|las tres|mismo tiempo|tambien)\b/
+
 const GENERALES = ['informacion', 'lista']
 /** Charla: solo se contesta si no preguntó nada más. */
 const SOCIALES = ['saludo', 'comoestas', 'bien', 'capaz', 'piropo', 'enojo', 'chiste', 'yo', 'fiestas', 'triste', 'aburrida', 'risa', 'gracias', 'chau']
@@ -204,6 +208,8 @@ function buscarNombre(texto: string) {
 export type Entendido = {
   temas: string[]
   cursos: string[]
+  /** Quiere hacer más de un curso. */
+  varios?: boolean
   lugar?: string
   nivel?: string
   nombre?: string
@@ -215,7 +221,7 @@ export function entender(texto: string): Entendido {
   const frase = leer(texto.slice(0, 600))
   const cursos: string[] = []
   const delCurso = new Set<number>()
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < CURSOS.length; i++) {
     const c = mejorDe(CURSOS, frase, delCurso, cursos)
     if (!c || c.puntos < 1) break
     cursos.push(c.id)
@@ -235,6 +241,17 @@ export function entender(texto: string): Entendido {
   if (edad >= 55 && !serios.includes('edad')) serios.unshift('edad')
   const suelta = temas.find((t) => SOCIALES.includes(t) && t !== 'saludo' && t !== 'gracias')
   if (suelta && serios.every((t) => GENERALES.includes(t))) serios = []
+  // "Quiero hacer 3 cursos", "velas y resina juntas".
+  const plano = limpiar(texto)
+  const cuantosHay = /\bcuantos? \w+ (hay|tienen|tenes|son|dan|das|dictan|ofrecen)\b/.test(plano)
+  const pideVarios = !cuantosHay && VARIOS.test(frase.map((f) => sonido(f.texto)).join(' '))
+  const nombraVarios = cursos.length > 1 && !/ o /.test(plano) && (JUNTOS.test(plano) || (/ y /.test(plano) && /\b(puedo|puede|podria|quiero|quisiera|gustaria) (hacer|anotar|estudiar|cursar|inscri)/.test(plano)))
+  if ((pideVarios || nombraVarios) && !serios.includes('dosCursos')) serios.unshift('dosCursos')
+  if (serios.includes('dosCursos')) {
+    const pideConsejo = /recomend|elijo|elegir|no se cual/.test(plano)
+    const seAnota = /\b(anot|inscri|reserv)/.test(plano)
+    serios = pideConsejo ? ['elegir'] : ['dosCursos', ...serios.filter((t) => t !== 'dosCursos' && t !== 'lista' && (t !== 'inscripcion' || seAnota))]
+  }
   // Lo general sobra cuando también preguntó algo concreto.
   for (const general of GENERALES) if (serios.length > 1) serios = serios.filter((t) => t !== general)
   if (/\bno (quiero|me gusta|se usar|entiendo)( \w+){0,2} online/.test(limpiar(texto)) && !serios.includes('presencial')) serios.unshift('presencial')
@@ -245,6 +262,7 @@ export function entender(texto: string): Entendido {
   return {
     temas: serios.length ? serios : cursos.length ? [] : suelta ? [suelta] : temas.slice(0, 1),
     cursos,
+    varios: serios.includes('dosCursos') || pideVarios,
     lugar: sitio?.id,
     nivel: nivel && nivel.puntos >= 1 ? nivel.id : undefined,
     nombre: buscarNombre(texto),

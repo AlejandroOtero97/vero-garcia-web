@@ -57,6 +57,7 @@ textarea { font: 18px/1.4 var(--letra); color: inherit; background: var(--blanco
 .tildes button { display: flex; align-items: center; gap: 14px; min-height: 56px; }
 .tildes button::before { content: ''; flex: none; width: 28px; height: 28px; border: 2px solid currentColor; border-radius: 7px; display: grid; place-items: center; font-size: 21px; font-weight: 800; line-height: 1; }
 .tildes [aria-pressed='true']::before { content: '✓'; background: var(--blanco); color: var(--jean); }
+.renglones + .guia, .renglones + .fotos { margin-top: 14px; }
 .guia { font-size: 18px; color: var(--humo); margin-bottom: 14px; }
 .formulario .campo { font-size: 18px; font-weight: 650; margin-top: 20px; }
 .formulario .campo :is(input, textarea) { font-weight: 450; font-size: 19px; }

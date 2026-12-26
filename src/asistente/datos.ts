@@ -20,7 +20,8 @@ export const DATOS = {
   edadMinima: null,
   baja: null,
   plataforma: null,
-  dosCursos: null,
+  dosCursos: null, // precio por hacer varios
+  cambio: null,
   ventas: null,
   regalo: null,
   descuentos: null,

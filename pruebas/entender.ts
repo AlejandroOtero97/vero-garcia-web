@@ -58,6 +58,14 @@ for (let i = 0; i < 300; i++) {
   }
 }
 console.log('Conversaciones: bien')
+// Con varios cursos, a Vero le llegan todos.
+const varios = redactar(charlar('hola, quiero hacer 3 cursos, ¿se puede?', 'Velas', 'resina', 'textil', 'no').pedido)
+if (!varios.includes('Pintura textil, Velas y Resina')) throw new Error(`Faltan cursos: ${varios}`)
+const dos = redactar(charlar('cuanto sale velas', 'y resina?', 'puedo hacer las dos?').pedido)
+if (!dos.includes('Consulta por Velas y Resina.') || dos.includes('el precio y')) throw new Error(`Mal los dos cursos: ${dos}`)
+const uno = redactar(charlar('cuanto sale velas', 'y resina?').pedido)
+if (!uno.includes('Consulta por Resina.')) throw new Error(`Sobran cursos: ${uno}`)
+
 if (process.argv[2] === 'ver')
   for (const charla of [
     ['cuanto sale', 'velas', 'y resina?', 'soy Marta de cordoba', 'si'],
@@ -65,6 +73,11 @@ if (process.argv[2] === 'ver')
     ['hola como andas', 'bien y vos?', 'vos quien sos', 'que dias y horarios hay', 'es presencial?', 'capital de francia', 'asdf'],
     ['hola info', 'precio y horario de textil online', 'puedo pagar en cuotas?', 'quiero anotarme'],
     ['mi nieta de 10 puede ir?', 'asdf qwer', 'zzzz'],
+    ['hola, quiero hacer 3 cursos, ¿se puede?', 'Velas', 'resina', 'textil', 'no', 'cuanto sale', 'cuanto dura', 'soy Ana'],
+    ['quiero anotarme en velas y resina', 'cuanto sale'],
+    ['quiero hacer velas, resina, textil y country'],
+    ['puedo hacer mas de uno?', 'precio'],
+    ['cuanto sale velas', 'y resina?', 'puedo hacer las dos?'],
     ['tengo artrosis en las manos, puedo hacer country?'],
   ]) {
     const c = charlar(...charla)

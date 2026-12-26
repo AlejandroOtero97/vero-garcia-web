@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { CURSOS, externo } from '../contenido'
 import { Foto } from '../Foto'
-import { CONSULTAS, enlace, NIVEL, nombreCurso, PEDIDO_VACIO, redactar, type Pedido } from './pedido'
+import { conCursos, CONSULTAS, cursosDe, enlace, NIVEL, PEDIDO_VACIO, redactar, type Pedido } from './pedido'
 
 const PASOS = ['curso', 'nivel', 'consultas', 'datos'] as const
 type Paso = (typeof PASOS)[number] | 'listo'
@@ -18,7 +18,9 @@ type Props = { pedido: Pedido; cambiar: (p: Partial<Pedido>) => void; /** Pasa a
 
 /** Arma el mensaje de WhatsApp de a una pregunta por pantalla. Lo que ya se sabe no se vuelve a preguntar. */
 export function Formulario({ pedido, cambiar, elegir }: Props) {
-  const [paso, setPaso] = useState<Paso>(() => PASOS.find((p) => (p === 'curso' || p === 'nivel' ? !pedido[p] : true))!)
+  const [paso, setPaso] = useState<Paso>(() => PASOS.find((p) => (p === 'curso' ? !pedido.curso || (pedido.varios && cursosDe(pedido).length === 1) : p === 'nivel' ? !pedido.nivel : true))!)
+  const elegidos = cursosDe(pedido)
+  const varios = pedido.varios || elegidos.length > 1
   /** Vino a corregir una sola cosa desde el final. */
   const [corrige, setCorrige] = useState(false)
   const [sinNombre, setSinNombre] = useState(false)
@@ -44,6 +46,7 @@ export function Formulario({ pedido, cambiar, elegir }: Props) {
     // Se alcanza a ver qué se tocó antes de pasar a la siguiente.
     setTimeout(seguir, 220)
   }
+  const elegirCurso = (id: string) => (varios ? cambiar(conCursos(elegidos.includes(id) ? elegidos.filter((x) => x !== id) : [...elegidos, id])) : elegido({ curso: id }))
   const corregir = (p: Paso) => {
     setCorrige(true)
     setMandado(false)
@@ -63,14 +66,20 @@ export function Formulario({ pedido, cambiar, elegir }: Props) {
           </p>
         )}
         <h2 ref={titulo} tabIndex={-1}>
-          {TITULOS[paso]}
+          {paso === 'curso' && varios ? '¿Qué cursos te interesan?' : TITULOS[paso]}
         </h2>
 
         {paso === 'curso' && (
           <>
+            <div className="renglones tildes">
+              <button type="button" aria-pressed={varios} onClick={() => cambiar(varios ? { varios: false, tambien: [] } : { varios: true })}>
+                Quiero más de un curso
+              </button>
+            </div>
+            {varios && <p className="guia">Tocá todos los que quieras y después "Seguir".</p>}
             <div className="fotos">
               {CURSOS.map((c) => (
-                <button key={c.id} type="button" aria-pressed={pedido.curso === c.id} onClick={() => elegido({ curso: c.id })}>
+                <button key={c.id} type="button" aria-pressed={elegidos.includes(c.id)} onClick={() => elegirCurso(c.id)}>
                   <Foto nombre={c.fotos[0].nombre} alt="" ancho={200} celu="45vw" style={{ objectPosition: c.fotos[0].centro }} />
                   {c.nombre}
                 </button>
@@ -80,7 +89,7 @@ export function Formulario({ pedido, cambiar, elegir }: Props) {
               <button type="button" onClick={elegir}>
                 No sé cuál. Ayudame a elegir
               </button>
-              <button type="button" aria-pressed={pedido.curso === 'nose'} onClick={() => elegido({ curso: 'nose' })}>
+              <button type="button" aria-pressed={pedido.curso === 'nose'} onClick={() => elegido({ curso: 'nose', tambien: [] })}>
                 Prefiero que me aconseje Vero
               </button>
             </div>
@@ -175,7 +184,7 @@ export function Formulario({ pedido, cambiar, elegir }: Props) {
               <p>¿Querés cambiar algo?</p>
               <div className="opciones">
                 <button type="button" onClick={() => corregir('curso')}>
-                  {nombreCurso(pedido.curso) ? 'El curso' : 'Elegir curso'}
+                  {elegidos.length > 1 ? 'Los cursos' : elegidos.length ? 'El curso' : 'Elegir curso'}
                 </button>
                 <button type="button" onClick={() => corregir('nivel')}>
                   Experiencia
@@ -190,7 +199,7 @@ export function Formulario({ pedido, cambiar, elegir }: Props) {
                   <button
                     type="button"
                     onClick={() => {
-                      cambiar({ ...PEDIDO_VACIO, curso: undefined, nivel: undefined, nombre: pedido.nombre, lugar: pedido.lugar })
+                      cambiar({ ...PEDIDO_VACIO, curso: undefined, tambien: [], varios: false, nivel: undefined, nombre: pedido.nombre, lugar: pedido.lugar })
                       setMandado(false)
                       setPaso('curso')
                     }}

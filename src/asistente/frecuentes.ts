@@ -5,6 +5,7 @@ export const BOTONES = {
   online: '¿Cómo son las clases?',
   materiales: '¿Qué materiales necesito?',
   experiencia: '¿Tengo que saber pintar?',
+  dosCursos: '¿Puedo hacer varios cursos?',
   elegir: 'Ayudame a elegir',
 }
 

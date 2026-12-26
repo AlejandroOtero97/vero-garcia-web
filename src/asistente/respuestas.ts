@@ -5,6 +5,7 @@
 import { CURSOS, type Curso } from '../contenido.ts'
 import { type Clave } from './datos.ts'
 import { BOTONES } from './frecuentes.ts'
+import { PRECIO, PRECIO_VARIOS } from './pedido.ts'
 
 export type Contexto = { curso?: Curso }
 export type Accion = 'mensaje' | 'guia' | 'mini' | 'instagram' | 'ingresar'
@@ -24,7 +25,7 @@ export type Tema = {
 const cuantos = `${CURSOS.length} cursos`
 
 export const TEMAS: Record<string, Tema> = {
-  precio: { boton: BOTONES.precio, dato: 'precio', pide: 'el precio', porCurso: true, sigue: ['pagos', 'duracion', 'materiales'] },
+  precio: { boton: BOTONES.precio, dato: 'precio', pide: PRECIO, porCurso: true, sigue: ['pagos', 'dosCursos', 'duracion', 'materiales'] },
   pagos: { boton: '¿Cómo se paga?', dato: 'pagos', pide: 'las formas de pago', sigue: ['precio', 'inscripcion'] },
   descuentos: { dato: 'descuentos', pide: 'si hay descuentos', sigue: ['precio', 'pagos'] },
   horarios: {
@@ -100,14 +101,19 @@ export const TEMAS: Record<string, Tema> = {
   inscripcion: {
     boton: 'Quiero anotarme',
     sabe: 'Te anotás con Vero, por WhatsApp. Yo te armo el mensaje: son unas preguntas cortas y queda listo para mandar.',
-    dato: 'inscripcion', accion: 'mensaje', sigue: ['precio', 'horarios'],
+    dato: 'inscripcion', accion: 'mensaje', sigue: ['precio', 'dosCursos', 'horarios'],
   },
   cupos: { sabe: 'Las clases son online y quedan grabadas, así que cada una va a su ritmo. Para consultar está el grupo de WhatsApp.', sigue: ['online', 'precio', 'presencial'] },
   claseSuelta: { boton: '¿Hay algo más corto?', sabe: 'Los cursos de la página duran 1 año o más.', dato: 'claseSuelta', pide: 'si hay clases sueltas o algo más corto', sigue: ['claseDePrueba', 'duracion'] },
   claseDePrueba: { sabe: 'En esta página podés probar gratis un mini taller de cada curso.', dato: 'claseDePrueba', pide: 'si hay una clase de prueba', accion: 'mini', sigue: ['elegir'] },
   recuperar: { sabe: 'No te perdés nada: las clases son online y quedan grabadas, así que las hacés cuando puedas.', sigue: ['duracion', 'precio', 'inscripcion'] },
   baja: { dato: 'baja', pide: 'qué pasa si dejo el curso', sigue: ['duracion', 'pagos'] },
-  dosCursos: { dato: 'dosCursos', pide: 'si puedo hacer dos cursos a la vez', sigue: ['precio', 'horarios'] },
+  dosCursos: {
+    boton: BOTONES.dosCursos,
+    sabe: 'Sí, podés hacer más de uno. Las clases son online y quedan grabadas, así que no se te pisan los horarios y vas a tu ritmo con cada curso.',
+    dato: 'dosCursos', pide: PRECIO_VARIOS, sigue: ['duracion', 'materiales', 'inscripcion'],
+  },
+  cambio: { dato: 'cambio', pide: 'si después puedo cambiar de curso', sigue: ['elegir', 'dosCursos'] },
   diferencia: {
     boton: '¿Tecnicatura o profesorado?',
     sabe: 'Las tecnicaturas duran 1 año y se enfocan en una sola técnica. Los profesorados son más largos y completos, pensados para enseñar después: hay de pintura decorativa y de mix media. El máster en mix media dura 1 año y es para quienes ya tienen formación.',
