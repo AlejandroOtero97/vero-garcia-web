@@ -2,7 +2,7 @@ import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { useAuth } from './auth'
 import { ErrorAuth } from './auth/tipos'
 import { useAyudante } from './asistente/Ayudante'
-import oso from './img/country-oso.webp'
+import flores from './img/pinceladas.webp'
 import trazo from './img/trazo.webp'
 import type { Vista } from './App'
 
@@ -34,7 +34,7 @@ function Marco({ titulo, children }: { titulo: string; children: ReactNode }) {
   const { auth } = useAuth()
   return (
     <main className="acceso">
-      <img src={oso} alt="" />
+      <img src={flores} alt="" />
       <div>
         <h1>{titulo}</h1>
         {children}

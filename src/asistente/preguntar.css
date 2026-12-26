@@ -2,21 +2,21 @@
 button.trazo { border: 0; background: none; font-family: inherit; cursor: pointer; }
 .opciones { display: flex; flex-wrap: wrap; gap: 10px; }
 .opciones button, .renglones button {
-  min-height: 50px; padding: 10px 20px; border: 2px solid var(--jean); border-radius: 12px; background: var(--blanco); color: var(--jean);
+  min-height: 50px; padding: 10px 20px; border: 2px solid var(--barro); border-radius: 12px; background: var(--blanco); color: var(--barro);
   font: 650 17px/1.25 var(--letra); text-align: left; cursor: pointer; transition: background-color .15s, color .15s;
 }
-:is(.opciones, .renglones) button:is([aria-pressed='true'], .fuerte) { background: var(--jean); color: var(--blanco); }
-@media (hover: hover) { :is(.opciones, .renglones) button:not([aria-pressed='true'], .fuerte):hover { background: #dfe9f3; } }
+:is(.opciones, .renglones) button:is([aria-pressed='true'], .fuerte) { background: var(--barro); color: var(--blanco); }
+@media (hover: hover) { :is(.opciones, .renglones) button:not([aria-pressed='true'], .fuerte):hover { background: #f6e4d8; } }
 
 /* Sección, apenas termina la portada */
-.preguntar { position: relative; isolation: isolate; overflow: clip; background: #f1f3f6; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center; }
+.preguntar { position: relative; isolation: isolate; overflow: clip; background: #f8f1e8; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center; }
 .preguntar form { margin: 18px 0 24px; }
 .preguntar label { font-size: 19px; color: var(--humo); }
 .renglon { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
 .renglon input { min-height: 68px; padding: 14px 22px; font-size: 20px; border: 2px solid var(--tinta); }
 .renglon .trazo { flex: none; margin-right: -8px; }
 .directo { position: relative; isolation: isolate; display: grid; justify-items: start; gap: 14px; padding: 58px 48px 54px; color: var(--blanco); }
-.directo::before { content: ''; position: absolute; inset: 0 -14px; z-index: -1; background: var(--jean) url(../img/textura-tinta.webp) 50% / cover; mask: url(../img/m-abanico.webp) 50% / 100% 100%; }
+.directo::before { content: ''; position: absolute; inset: 0 -14px; z-index: -1; background: var(--barro) url(../img/textura-tinta.webp) 50% / cover; mask: url(../img/m-abanico.webp) 50% / 100% 100%; }
 .directo h3 { font-size: clamp(27px, 2.7vw, 38px); }
 .directo p { font-size: 18px; line-height: 1.5; }
 .directo .trazo { margin-left: -8px; }
@@ -24,8 +24,8 @@ button.trazo { border: 0; background: none; font-family: inherit; cursor: pointe
 
 .flotante {
   text-decoration: none;   position: fixed; z-index: 4; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px;
-  min-height: 60px; padding: 10px 24px 10px 18px; border: 2px solid var(--blanco); border-radius: 30px; background: var(--jean); color: var(--blanco);
-  font: 700 18px/1.2 var(--letra); cursor: pointer; box-shadow: 0 8px 24px rgb(22 24 29 / .35);
+  min-height: 60px; padding: 10px 24px 10px 18px; border: 2px solid var(--blanco); border-radius: 30px; background: var(--barro); color: var(--blanco);
+  font: 700 18px/1.2 var(--letra); cursor: pointer; box-shadow: 0 8px 24px rgb(46 26 17 / .35);
 }
 .flotante:hover { background: var(--tinta); }
 

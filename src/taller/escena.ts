@@ -286,7 +286,7 @@ export class Escena {
   }
 
   private sombra(alto: number) {
-    this.x.shadowColor = `rgba(22,24,29,${entre(0.42, 0.24, alto)})`
+    this.x.shadowColor = `rgba(46,26,17,${entre(0.42, 0.24, alto)})`
     this.x.shadowBlur = entre(10, 46, alto)
     this.x.shadowOffsetX = entre(3, 20, alto)
     this.x.shadowOffsetY = entre(5, 60, alto)
@@ -301,7 +301,7 @@ export class Escena {
       c.height = p.h + BORDE * 2
       const x = c.getContext('2d')!
       // Después se dibuja achicada, y la sombra tiene que quedar del mismo tamaño que las demás.
-      x.shadowColor = 'rgba(22,24,29,.24)'
+      x.shadowColor = 'rgba(46,26,17,.24)'
       x.shadowBlur = 46 / escala
       x.shadowOffsetX = 20 / escala
       x.shadowOffsetY = 60 / escala
